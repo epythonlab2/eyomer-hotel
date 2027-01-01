@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, Clock3,
+  ArrowDown, ArrowRight, ArrowUpRight, Clock3,
   Instagram, MapPin, Menu, Phone, Plane, Sparkles, Waves, X,
+} from 'lucide-react'
 } from 'lucide-react'
 
 const photos = {
