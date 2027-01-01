@@ -39,6 +39,7 @@ def test_google_business_profile_uses_places_api_when_configured(monkeypatch):
     monkeypatch.setenv("GOOGLE_PLACES_API_KEY", "test-key")
     monkeypatch.setattr(google_business.httpx, "get", fake_get)
     monkeypatch.setattr(google_business, "_cache", None)
+    monkeypatch.setattr(google_business, "_cache_at", 0.0)
 
     profile = google_business.get_google_business_profile()
 
