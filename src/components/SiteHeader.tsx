@@ -1,61 +1,18 @@
 import { useState } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 
-type SiteHeaderProps = {
-  onReserve: () => void
-}
-
-const links = [
-  ['Our hotel', '#story'],
-  ['Rooms & suites', '#rooms'],
-  ['Experiences', '#experiences'],
-  ['Meetings', '#meetings'],
-  ['Contact', '#contact'],
-]
+type SiteHeaderProps = { onReserve: () => void }
+const links = [['Home','#home'],['About','#story'],['Rooms','#rooms'],['Dining','#dining'],['Experiences','#experiences'],['Reviews','#google-reviews'],['Contact','#contact']]
 
 export default function SiteHeader({ onReserve }: SiteHeaderProps) {
-  const [menuOpen, setMenuOpen] = useState(false)
-
-  function reserve() {
-    setMenuOpen(false)
-    onReserve()
-  }
-
-  return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[var(--color-forest-dark)]/95 text-white shadow-lg shadow-black/5 backdrop-blur-xl">
-      <div className="mx-auto flex min-h-[78px] max-w-[1440px] items-center justify-between px-6 sm:px-9 md:px-14 lg:px-20 xl:px-24">
-        <a href="#home" aria-label="Eyomer Hotel home" className="flex items-center gap-3">
-          <span className="display-font flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-gold)] text-xl text-[var(--color-gold)]">E</span>
-          <span className="leading-none">
-            <span className="display-font block text-xl tracking-[.16em]">EYOMER</span>
-            <span className="mt-1 block text-[8px] tracking-[.38em] text-white/65">HOTEL · ADDIS ABABA</span>
-          </span>
-        </a>
-
-        <nav aria-label="Main navigation" className="hidden items-center gap-6 xl:flex">
-          {links.map(([label, href]) => (
-            <a key={label} href={href} className="text-[12px] font-medium text-white/80 transition hover:text-[var(--color-sand)]">{label}</a>
-          ))}
-          <button type="button" onClick={onReserve} className="inline-flex items-center gap-2 bg-[var(--color-gold)] px-5 py-3 text-[10px] font-bold tracking-[.14em] text-[var(--color-forest-dark)] transition hover:bg-white">
-            RESERVE A ROOM <ArrowUpRight size={14} />
-          </button>
-        </nav>
-
-        <button type="button" onClick={() => setMenuOpen((open) => !open)} className="rounded-full border border-white/30 p-2 xl:hidden" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen}>
-          {menuOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
-      </div>
-
-      {menuOpen && (
-        <nav aria-label="Mobile navigation" className="border-t border-white/10 bg-[var(--color-forest-dark)] px-6 py-3 shadow-xl xl:hidden">
-          {links.map(([label, href]) => (
-            <a key={label} href={href} onClick={() => setMenuOpen(false)} className="block border-b border-white/10 py-4 text-sm text-white/85">{label}</a>
-          ))}
-          <button type="button" onClick={reserve} className="mt-4 flex w-full items-center justify-between py-3 text-sm font-semibold text-[var(--color-sand)]">
-            Reserve a room <ArrowUpRight size={16} />
-          </button>
-        </nav>
-      )}
-    </header>
-  )
+  const [menuOpen,setMenuOpen] = useState(false)
+  function reserve(){setMenuOpen(false);onReserve()}
+  return <header className="sticky top-0 z-50 border-b border-[var(--color-gold)]/20 bg-[rgba(18,16,14,.96)] text-white shadow-lg shadow-black/10 backdrop-blur-xl">
+    <div className="mx-auto flex min-h-[76px] max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-9 lg:px-20">
+      <a href="#home" aria-label="Eyomer Hotel home" className="flex shrink-0 items-center gap-3"><span className="editorial-font flex h-10 w-10 items-center justify-center border border-[var(--color-gold)]/80 text-2xl text-[var(--color-gold-light)]">E</span><span className="leading-none"><span className="editorial-font block text-2xl tracking-[.2em]">EYOMER</span><span className="mt-1 block text-[10px] font-semibold tracking-[.2em] text-[var(--color-gold-light)]">BOLE · ADDIS ABABA</span></span></a>
+      <nav aria-label="Main navigation" className="hidden items-center gap-6 xl:flex">{links.map(([label,href])=><a key={label} href={href} className="text-xs font-medium text-white/85 transition hover:text-[var(--color-gold-light)]">{label}</a>)}</nav>
+      <div className="flex items-center gap-2"><button type="button" onClick={reserve} className="hidden items-center gap-2 bg-[var(--color-gold)] px-4 py-3 text-[11px] font-bold tracking-[.1em] text-[var(--color-obsidian)] transition hover:bg-[var(--color-gold-light)] sm:inline-flex">RESERVE <ArrowUpRight size={13}/></button><button type="button" onClick={()=>setMenuOpen(v=>!v)} aria-label={menuOpen?'Close navigation':'Open navigation'} aria-expanded={menuOpen} className="border border-white/25 p-2 xl:hidden">{menuOpen?<X size={18}/>:<Menu size={18}/>}</button></div>
+    </div>
+    {menuOpen&&<nav aria-label="Mobile navigation" className="border-t border-white/10 bg-[var(--color-obsidian)] px-6 py-3 xl:hidden">{links.map(([label,href])=><a key={label} href={href} onClick={()=>setMenuOpen(false)} className="block border-b border-white/10 py-4 text-base text-white/90">{label}</a>)}<button type="button" onClick={reserve} className="mt-4 text-xs font-semibold text-[var(--color-gold-light)]">Request reservation <ArrowUpRight className="ml-1 inline" size={14}/></button></nav>}
+  </header>
 }
