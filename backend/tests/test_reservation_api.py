@@ -1,15 +1,16 @@
 from datetime import date, timedelta
 
 from fastapi.testclient import TestClient
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, select
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
 from app.database import Base, get_db
 from app.main import app
+from app.models import ReservationEvent
 
 
-def test_reservation_endpoint_persists_pending_request() -> None:
+def test_reservation_endpoint_persists_pending_request_and_audit_event() -> None:
     engine = create_engine(
         "sqlite://",
         connect_args={"check_same_thread": False},
@@ -48,6 +49,13 @@ def test_reservation_endpoint_persists_pending_request() -> None:
         assert payload["reference"]
         assert payload["status"] == "pending"
         assert payload["check_in"] == (today + timedelta(days=8)).isoformat()
+
+        with testing_sessions() as db:
+            event = db.scalar(select(ReservationEvent))
+            assert event is not None
+            assert event.event_type == "reservation.requested"
+            assert event.actor_type == "guest"
+            assert event.details["status"] == "pending"
     finally:
         app.dependency_overrides.pop(get_db, None)
         Base.metadata.drop_all(bind=engine)
