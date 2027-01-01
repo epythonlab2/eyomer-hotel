@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import ReservationForm from './ReservationForm'
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Clock3,
   Instagram, MapPin, Menu, Phone, Plane, Sparkles, Waves, X,
@@ -32,7 +33,7 @@ function App() {
   const closeMenu = () => setMenuOpen(false)
   const nav = [
     ['Our hotel', '#story'], ['Rooms', '#rooms'], ['Experiences', '#experiences'],
-    ['Meetings', '#meetings'], ['Contact', '#contact'],
+    ['Meetings', '#meetings'], ['Reservations', '#reservation'], ['Contact', '#contact'],
   ]
 
   return (
@@ -152,6 +153,8 @@ function App() {
         </div>
       </section>
 
+      <ReservationForm />
+
       <section className="section-pad bg-white">
         <div className="mx-auto max-w-4xl text-center">
           <span className="display-font text-5xl text-[var(--color-gold)]">“</span>
@@ -163,7 +166,7 @@ function App() {
       <section id="contact" className="section-pad bg-[var(--color-ivory)]">
         <div className="grid gap-14 lg:grid-cols-[1fr_.8fr]">
           <div><p className="eyebrow mb-5 text-[var(--color-forest)]">We look forward to welcoming you</p><h2 className="display-font text-5xl leading-tight sm:text-6xl">Your stay<br /><em className="font-normal text-[var(--color-forest)]">starts here.</em></h2><p className="mt-7 max-w-md text-sm leading-8 text-[var(--color-muted)]">Tell us a little about your plans. Our reservations team will be happy to help with room availability, rates and airport transfer enquiries.</p>
-            <a href="mailto:reservation@eyomerhotel.com?subject=Reservation%20enquiry" className="mt-9 inline-flex items-center gap-3 bg-[var(--color-forest)] px-7 py-4 text-[10px] font-bold tracking-[.16em] text-white transition hover:bg-[var(--color-forest-dark)]">SEND A RESERVATION ENQUIRY <ArrowUpRight size={14} /></a>
+            <a href="#reservation" className="mt-9 inline-flex items-center gap-3 bg-[var(--color-forest)] px-7 py-4 text-[10px] font-bold tracking-[.16em] text-white transition hover:bg-[var(--color-forest-dark)]">REQUEST A RESERVATION <ArrowUpRight size={14} /></a>
           </div>
           <div className="border-t border-[var(--color-line)] pt-7 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
             <p className="eyebrow mb-8 text-[var(--color-forest)]">Find us in Addis</p>
