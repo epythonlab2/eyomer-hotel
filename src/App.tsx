@@ -48,7 +48,7 @@ function App() {
             </div>
           </div>
           <div className="mt-20 flex flex-wrap gap-x-9 gap-y-4 border-t border-white/20 pt-6 text-[10px] tracking-[.16em] text-white/85">
-            <span className="flex items-center gap-2"><MapPin size={14} className="text-[var(--color-gold-light)]" /> BOLE · ADDIS ABABA</span>
+
                       </div>
         </div>
         <div className="absolute bottom-10 right-8 hidden -rotate-90 text-[9px] tracking-[.3em] text-white/50 xl:block">SCROLL TO EXPLORE</div>
