@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 
 from .database import get_db
-from .models import Reservation
+from .models import Reservation, ReservationEvent
 from .schemas import ReservationCreate, ReservationCreated
 
 app = FastAPI(
@@ -41,6 +41,15 @@ def create_reservation(payload: ReservationCreate, db: Session = Depends(get_db)
     reservation = Reservation(**payload.model_dump(), status="pending")
     db.add(reservation)
     try:
+        db.flush()
+        db.add(
+            ReservationEvent(
+                reservation_id=reservation.id,
+                event_type="reservation.requested",
+                actor_type="guest",
+                details={"status": "pending", "source": "public_website"},
+            )
+        )
         db.commit()
         db.refresh(reservation)
     except Exception:
