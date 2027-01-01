@@ -8,11 +8,12 @@ Use Python 3.11 or later.
 python -m venv .venv
 # Windows: .venv\Scripts\activate
 # Linux/macOS: source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r backend/requirements.txt
+alembic -c backend/alembic.ini upgrade head
 uvicorn app.main:app --reload --app-dir backend
 ```
 
-The default local database is SQLite at `backend/eyomer.db`. Set `DATABASE_URL` to a PostgreSQL SQLAlchemy URL for a PostgreSQL deployment, for example:
+The default SQLite database is `backend/eyomer.db`. Set `DATABASE_URL` to use another database. For PostgreSQL:
 
 ```text
 postgresql+psycopg://user:password@localhost:5432/eyomer
@@ -25,9 +26,22 @@ postgresql+psycopg://user:password@localhost:5432/eyomer
 
 Reservation requests are saved with `pending` status. A successful API response means the request was received, not that a room is reserved or confirmed.
 
+## Database lifecycle
+
+Schema creation is managed by Alembic. The API does not create tables during application startup. Apply migrations before starting the service, and inspect the current revision with:
+
+```bash
+alembic -c backend/alembic.ini current
+```
+
+## Room inventory and confirmation
+
+Room counts are stored in the `room_inventory` table and are intentionally not seeded with assumed hotel room counts. Configure verified room totals before enabling staff confirmations. The capacity service locks the relevant inventory row on databases that support row-level locking and checks peak concurrent confirmed stays. Pending requests do not consume inventory and are not availability guarantees.
+
+Staff-facing inventory management and reservation confirmation endpoints will be added with authenticated role enforcement in the administration phase.
+
 ## Current limitations
 
-- The public API does not expose staff reservation listing or status changes. Those endpoints must be added together with authenticated, role-enforced staff access.
-- Room inventory and overlapping confirmed-stay protection are not yet implemented. A pending request is not an availability guarantee.
-- The current startup table creation is for development only. Production deployment must use versioned database migrations.
+- The public API does not expose staff reservation listing or status changes.
+- Capacity validation is a backend service for use by the future staff confirmation workflow; the public request endpoint does not claim availability.
 - Configure production CORS origins explicitly before deployment.
