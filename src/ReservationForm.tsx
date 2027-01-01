@@ -41,18 +41,47 @@ function ReservationForm() {
   const [fields, setFields] = useState(initialFields)
   const [error, setError] = useState('')
   const [prepared, setPrepared] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [successMessage, setSuccessMessage] = useState('')
   const today = new Date().toISOString().slice(0, 10)
 
   function update<K extends keyof ReservationFields>(key: K, value: ReservationFields[K]) {
     setFields((current) => ({ ...current, [key]: value }))
     setError('')
     setPrepared(false)
+    setSuccessMessage('')
   }
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (fields.checkOut <= fields.checkIn) {
       setError('Check-out must be later than check-in.')
+      return
+    }
+
+    const apiBaseUrl = import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '')
+    if (apiBaseUrl) {
+      setSubmitting(true)
+      try {
+        const response = await fetch(`${apiBaseUrl}/api/reservations`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            guest_name: fields.name, email: fields.email, phone: fields.phone,
+            room_type: fields.room, check_in: fields.checkIn, check_out: fields.checkOut,
+            arrival_time: fields.arrivalTime || null, adults: Number(fields.adults),
+            children: Number(fields.children), airport_transfer: fields.airportTransfer,
+            message: fields.message || null,
+          }),
+        })
+        const result: { reference?: string; message?: string; detail?: string } = await response.json()
+        if (!response.ok) throw new Error(result.detail || 'The request could not be submitted. Please try again.')
+        setSuccessMessage(`Request ${result.reference ?? ''} received. ${result.message ?? 'The hotel team will contact you to confirm availability.'}`)
+      } catch (submissionError) {
+        setError(submissionError instanceof Error ? submissionError.message : 'The request could not be submitted.')
+      } finally {
+        setSubmitting(false)
+      }
       return
     }
 
@@ -147,7 +176,8 @@ function ReservationForm() {
           </div>
           {error && <p role="alert" className="mt-5 text-xs font-medium text-red-700">{error}</p>}
           {prepared && <p role="status" className="mt-5 flex items-center gap-2 text-xs text-[var(--color-forest)]"><CheckCircle2 size={16} /> Your email app should open with the request details. Send the email to contact the hotel.</p>}
-          <button type="submit" className="mt-7 inline-flex w-full items-center justify-center gap-3 bg-[var(--color-forest)] px-6 py-4 text-[10px] font-bold tracking-[.16em] text-white transition hover:bg-[var(--color-forest-dark)]">CONTINUE TO EMAIL <ArrowUpRight size={15} /></button>
+          {successMessage && <p role="status" className="mt-5 flex items-start gap-2 text-xs leading-6 text-[var(--color-forest)]"><CheckCircle2 className="mt-1 shrink-0" size={16} /> {successMessage}</p>}
+          <button type="submit" disabled={submitting} className="mt-7 inline-flex w-full items-center justify-center gap-3 bg-[var(--color-forest)] px-6 py-4 text-[10px] font-bold tracking-[.16em] text-white transition hover:bg-[var(--color-forest-dark)]">{submitting ? 'SENDING REQUEST...' : import.meta.env.VITE_API_BASE_URL ? 'SEND RESERVATION REQUEST' : 'CONTINUE TO EMAIL'} <ArrowUpRight size={15} /></button>
           <p className="mt-4 text-center text-[10px] leading-5 text-[var(--color-muted)]">Submitting opens your email application. No payment details are collected.</p>
         </form>
       </div>
