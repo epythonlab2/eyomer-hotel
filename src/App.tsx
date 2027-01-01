@@ -43,6 +43,7 @@ function App() {
 
   return (
     <main>
+      <RatingSummary variant="compact" placement="top" />
       <div className="bg-[var(--color-forest-dark)] px-5 py-2 text-center text-[10px] font-semibold tracking-[.18em] text-white/80 sm:text-[11px]">
         A WARM WELCOME IN THE HEART OF ADDIS ABABA <span className="mx-2 text-[var(--color-gold)]">✦</span> BOLE, ETHIOPIA
       </div>
@@ -158,6 +159,7 @@ function App() {
       </section>
 
       <footer className="bg-[var(--color-forest-dark)] px-6 py-10 text-white md:px-12 lg:px-20">
+        <RatingSummary variant="compact" placement="footer" />
         <div className="mx-auto grid max-w-[1440px] gap-8 border-b border-white/15 pb-8 sm:grid-cols-[1fr_1.4fr_1fr]">
           <div>
             <a href="#home" className="display-font text-3xl tracking-[.16em]">EYOMER</a>
