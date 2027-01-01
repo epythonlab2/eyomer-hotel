@@ -58,7 +58,7 @@ function RatingValue({ profile, compact = false }: { profile: GoogleBusinessProf
 
 export function GoogleRatingStrip({ profile }: { profile: GoogleBusinessProfileData }) {
   return <div className="flex min-h-9 flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-[var(--color-obsidian)] px-4 py-2 text-white sm:justify-end sm:px-8 lg:px-20">
-    <span className="text-[9px] tracking-[.16em] text-white/50">GUEST RATING</span>
+    <span className="text-[9px] tracking-[.16em] text-white/50">{profile.is_live ? 'GOOGLE RATING' : 'GOOGLE RATING · SNAPSHOT'}</span>
     <RatingValue profile={profile} compact />
     <a href={profile.maps_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[9px] tracking-wide text-[var(--color-gold-light)] hover:text-white">VIEW ON GOOGLE <ArrowUpRight size={11} /></a>
   </div>
@@ -88,8 +88,8 @@ export function GoogleReviewsSection({ profile }: { profile: GoogleBusinessProfi
 
 export function GoogleFooterRating({ profile }: { profile: GoogleBusinessProfileData }) {
   return <div className="mt-7 border-l border-[var(--color-gold)]/50 pl-4">
-    <p className="eyebrow mb-2 text-[var(--color-gold-light)]">Google guest rating</p>
+    <p className="eyebrow mb-2 text-[var(--color-gold-light)]">{profile.is_live ? "Live Google rating" : "Google rating snapshot"}</p>
     <RatingValue profile={profile} compact />
-    <a href={profile.maps_url} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-[9px] tracking-wide text-[var(--color-gold-light)] hover:text-white">ALL REVIEWS <ArrowUpRight size={11} /></a>
+    <a href={profile.maps_url} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-[9px] tracking-wide text-[var(--color-gold-light)] hover:text-white">REVIEWS & PHOTOS <ArrowUpRight size={11} /></a>
   </div>
 }
