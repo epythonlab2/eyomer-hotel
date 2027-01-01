@@ -53,7 +53,6 @@ export function GoogleRatingStrip({ profile }: { profile: GoogleBusinessProfileD
     <div className="mx-auto flex min-h-[42px] max-w-[1440px] flex-wrap items-center justify-between gap-x-5 gap-y-2 px-5 py-2 sm:px-9 lg:px-16">
       <span className="hidden items-center gap-2 text-[9px] font-medium tracking-[.2em] text-white/45 sm:inline-flex"><MapPin size={11} className="text-[var(--color-gold-light)]"/> BOLE · ADDIS ABABA · ETHIOPIA</span>
       <div className="flex flex-1 flex-wrap items-center justify-center gap-x-3 gap-y-1 sm:flex-none sm:justify-end">
-        <span className="text-[8px] font-semibold tracking-[.17em] text-white/45">{profile.is_live ? 'GOOGLE RATING' : 'GOOGLE RATING · SNAPSHOT'}</span>
         <RatingValue profile={profile} compact />
         <a href={profile.maps_url} target="_blank" rel="noreferrer" className="ml-1 inline-flex items-center gap-1 border-l border-white/15 pl-3 text-[9px] font-semibold tracking-[.12em] text-[var(--color-gold-light)] transition hover:text-white">VIEW ON GOOGLE <ArrowUpRight size={11}/></a>
       </div>
