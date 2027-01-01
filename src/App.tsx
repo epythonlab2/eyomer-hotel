@@ -155,10 +155,37 @@ function App() {
       </section>
 
       <footer className="bg-[var(--color-forest-dark)] px-6 py-12 text-white md:px-12 lg:px-20">
-        <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-10 border-b border-white/15 pb-10 md:flex-row md:items-end">
-          <div><a href="#home" className="display-font text-3xl tracking-[.16em]">EYOMER</a><p className="mt-2 text-[9px] tracking-[.35em] text-white/50">HOTEL · ADDIS ABABA</p><p className="mt-5 text-xs text-white/60">Serving with EXCELLENCE!</p></div>
-          <div className="flex flex-wrap gap-x-7 gap-y-3 text-[10px] text-white/65">{nav.map(([label, href]) => <a key={label} href={href} className="hover:text-[var(--color-gold)]">{label}</a>)}</div>
-          <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram" className="text-white/70 hover:text-[var(--color-gold)]"><Instagram size={19} /></a>
+        <div className="mx-auto grid max-w-[1440px] gap-10 border-b border-white/15 pb-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <a href="#home" className="display-font text-3xl tracking-[.16em]">EYOMER</a>
+            <p className="mt-2 text-[9px] tracking-[.35em] text-white/50">HOTEL · ADDIS ABABA</p>
+            <p className="mt-5 text-xs text-white/60">Serving with EXCELLENCE!</p>
+            <div className="mt-6 flex gap-5 text-white/70">
+              <a href="https://www.facebook.com/Eyomerhotel" target="_blank" rel="noreferrer" aria-label="Facebook" className="hover:text-[var(--color-gold)]">Facebook</a>
+              <a href="https://www.instagram.com/eyomer_hotel/" target="_blank" rel="noreferrer" aria-label="Instagram" className="hover:text-[var(--color-gold)]">Instagram</a>
+            </div>
+          </div>
+          <div>
+            <h2 className="eyebrow mb-5 text-[var(--color-sand)]">Explore Eyomer</h2>
+            <div className="flex flex-col gap-3 text-xs text-white/65">{nav.map(([label, href]) => <a key={label} href={href} className="hover:text-[var(--color-gold)]">{label}</a>)}</div>
+          </div>
+          <div>
+            <h2 className="eyebrow mb-5 text-[var(--color-sand)]">Sister companies</h2>
+            <ul className="space-y-3 text-xs text-white/65">
+              <li>Royal Foam</li>
+              <li>Royal Furniture</li>
+              <li>Kingdom Real Estate</li>
+              <li>Miyona Construction</li>
+            </ul>
+          </div>
+          <div>
+            <h2 className="eyebrow mb-5 text-[var(--color-sand)]">Stay connected</h2>
+            <div className="space-y-3 text-xs text-white/65">
+              <a href="tel:+25192440327" className="block hover:text-[var(--color-gold)]">+251 924 403 27</a>
+              <a href="tel:+251116166472" className="block hover:text-[var(--color-gold)]">+251 11 616 6472</a>
+              <a href="tel:+251116166387" className="block hover:text-[var(--color-gold)]">+251 11 616 6387</a>
+            </div>
+          </div>
         </div>
         <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-3 pt-6 text-[9px] tracking-[.08em] text-white/40 sm:flex-row"><span>© {new Date().getFullYear()} EYOMER HOTEL. ALL RIGHTS RESERVED.</span><span>BOLE · ADDIS ABABA · ETHIOPIA</span></div>
       </footer>
