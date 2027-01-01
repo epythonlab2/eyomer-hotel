@@ -13,16 +13,10 @@ alembic -c backend/alembic.ini upgrade head
 uvicorn app.main:app --reload --app-dir backend
 ```
 
-The default local database is SQLite at `./eyomer.db` when the migration command is run from the backend directory, or set `DATABASE_URL` to an explicit path. For PostgreSQL:
+The default SQLite database is `backend/eyomer.db`. Set `DATABASE_URL` to use another database. For PostgreSQL:
 
 ```text
 postgresql+psycopg://user:password@localhost:5432/eyomer
-```
-
-Run migrations from the repository root with the default configuration:
-
-```bash
-alembic -c backend/alembic.ini upgrade head
 ```
 
 ## Endpoints
@@ -34,7 +28,7 @@ Reservation requests are saved with `pending` status. A successful API response 
 
 ## Database lifecycle
 
-Schema creation is managed by Alembic. The API no longer creates tables during application startup. Apply migrations before starting the service, and inspect the current revision with:
+Schema creation is managed by Alembic. The API does not create tables during application startup. Apply migrations before starting the service, and inspect the current revision with:
 
 ```bash
 alembic -c backend/alembic.ini current
