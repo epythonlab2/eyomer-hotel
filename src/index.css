@@ -1,43 +1,48 @@
 @import "tailwindcss";
 
 :root {
-  font-family: 'DM Sans', sans-serif;
-  color: var(--color-ink);
-  background: var(--color-ivory);
+  font-family: 'Inter', system-ui, sans-serif;
+  color: #1b1815;
+  background: #f7f3ec;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  --color-forest: #173d35;
-  --color-forest-dark: #102d27;
-  --color-gold: #c6a46a;
-  --color-sand: #d9b98c;
-  --color-ivory: #f7f4ec;
-  --color-ink: #252a28;
-  --color-muted: #626b65;
-  --color-line: #e7e1d5;
-  --font-display: 'Playfair Display', Georgia, serif;
+  --color-obsidian: #12100e;
+  --color-charcoal: #1b1815;
+  --color-espresso: #26211d;
+  --color-alabaster: #f7f3ec;
+  --color-ivory: #fdfbf7;
+  --color-stone: #e4ddd1;
+  --color-gold: #c5a059;
+  --color-gold-light: #d8b878;
+  --color-gold-dark: #9e7d3f;
+  --color-ink: #29231e;
+  --color-muted: #716a61;
+  --color-line: #e4ddd1;
 }
-
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 body { margin: 0; min-width: 320px; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
-::selection { color: white; background: var(--color-forest); }
-.display-font { font-family: var(--font-display); }
-.eyebrow { letter-spacing: .22em; text-transform: uppercase; font-size: .68rem; font-weight: 700; }
+::selection { color: #12100e; background: #d8b878; }
+.editorial-font { font-family: 'Cormorant Garamond', Georgia, serif; }
+.eyebrow { letter-spacing: .22em; text-transform: uppercase; font-size: .65rem; font-weight: 600; }
 .section-pad { padding: 6.5rem max(7.5vw, calc((100vw - 1360px) / 2)); }
-.image-overlay { background: linear-gradient(180deg, rgba(10,25,21,.06) 10%, rgba(10,25,21,.72) 100%); }
-
-/* Quiet, slim scrollbars keep the page feeling light without hiding scroll position. */
-* { scrollbar-width: thin; scrollbar-color: rgba(23, 61, 53, .35) transparent; }
+.hero-overlay { background: linear-gradient(180deg, rgba(18,16,14,.36) 0%, rgba(18,16,14,.18) 35%, rgba(18,16,14,.92) 100%); }
+.gold-button { display: inline-flex; align-items: center; justify-content: center; background: var(--color-gold); padding: 1rem 1.55rem; color: var(--color-obsidian); font-size: 10px; font-weight: 700; letter-spacing: .14em; transition: background .2s ease; }
+.gold-button:hover { background: var(--color-gold-light); }
+.booking-label { display: block; color: var(--color-gold-light); font-size: 9px; font-weight: 700; letter-spacing: .13em; }
+.booking-label input, .booking-label select { display: block; width: 100%; margin-top: .6rem; border: 1px solid rgba(255,255,255,.17); background: rgba(255,255,255,.05); padding: .8rem .7rem; color: white; font: inherit; font-size: 12px; letter-spacing: normal; outline: none; }
+.booking-label select option { color: #1b1815; }
+.filter-button, .filter-active { border: 1px solid #cfc5b5; padding: .65rem 1rem; font-size: 10px; letter-spacing: .06em; transition: all .2s ease; }
+.filter-button { color: #716a61; background: transparent; }
+.filter-active { color: #fdfbf7; background: #26211d; border-color: #26211d; }
+.language-button, .language-active { border: 1px solid rgba(216,184,120,.4); padding: .65rem 1rem; font-size: 11px; }
+.language-button { color: rgba(255,255,255,.65); }
+.language-active { color: #12100e; background: #d8b878; border-color: #d8b878; }
+* { scrollbar-width: thin; scrollbar-color: rgba(158,125,63,.55) transparent; }
 *::-webkit-scrollbar { width: 5px; height: 5px; }
 *::-webkit-scrollbar-track { background: transparent; }
-*::-webkit-scrollbar-thumb { border-radius: 999px; background: rgba(23, 61, 53, .32); }
-*::-webkit-scrollbar-thumb:hover { background: rgba(23, 61, 53, .58); }
-
-@media (max-width: 900px) {
-  .section-pad { padding-left: 2rem; padding-right: 2rem; }
-}
-@media (max-width: 640px) {
-  .section-pad { padding: 4.5rem 1.25rem; }
-}
+*::-webkit-scrollbar-thumb { border-radius: 999px; background: rgba(158,125,63,.45); }
+@media (max-width: 900px) { .section-pad { padding-left: 2rem; padding-right: 2rem; } }
+@media (max-width: 640px) { .section-pad { padding: 4.5rem 1.25rem; } }
