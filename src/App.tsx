@@ -18,7 +18,7 @@ const rooms = [
   { name: 'Standard Double', detail: 'A little more room to settle in together.', image: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=85' },
   { name: 'Deluxe Room', detail: 'Thoughtful details and extra space to unwind.', image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=85' },
   { name: 'Junior Suite', detail: 'Room to relax, work and make yourself at home.', image: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=85' },
-  { name: 'Twin Bed Room', detail: 'A comfortable stay for friends or colleagues.', rate: 'From $80', image: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=85' },
+  { name: 'Twin Bed Room', detail: 'A comfortable stay for friends or colleagues.', image: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=85' },
 ]
 
 const experiences = [
