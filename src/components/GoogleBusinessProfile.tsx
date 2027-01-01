@@ -27,40 +27,37 @@ const fallbackProfile: GoogleBusinessProfileData = {
 
 export function useGoogleBusinessProfile() {
   const [profile, setProfile] = useState(fallbackProfile)
-
   useEffect(() => {
     const configuredBase = import.meta.env.VITE_API_BASE_URL ?? ''
     const apiBase = configuredBase.endsWith('/') ? configuredBase.slice(0, -1) : configuredBase
     const controller = new AbortController()
     fetch(`${apiBase}/api/public/google-business`, { signal: controller.signal })
-      .then((response) => {
-        if (!response.ok) throw new Error('Google profile unavailable')
-        return response.json() as Promise<GoogleBusinessProfileData>
-      })
+      .then((response) => { if (!response.ok) throw new Error('Google profile unavailable'); return response.json() as Promise<GoogleBusinessProfileData> })
       .then((data) => setProfile(data))
-      .catch((error: unknown) => {
-        if (error instanceof DOMException && error.name === 'AbortError') return
-        // The verified listing snapshot remains visible when the API is not configured.
-      })
+      .catch((error: unknown) => { if (error instanceof DOMException && error.name === 'AbortError') return })
     return () => controller.abort()
   }, [])
-
   return profile
 }
 
 function RatingValue({ profile, compact = false }: { profile: GoogleBusinessProfileData; compact?: boolean }) {
   return <span className={compact ? 'inline-flex items-center gap-1.5' : 'flex items-center gap-2'}>
-    <Star size={compact ? 13 : 18} fill="currentColor" className="text-[var(--color-gold-light)]" />
-    <strong className={compact ? 'text-xs font-semibold' : 'editorial-font text-4xl'}>{profile.rating?.toFixed(1) ?? '—'}</strong>
-    <span className={compact ? 'text-[10px] text-white/60' : 'text-xs text-white/60'}> / 5 · {profile.review_count.toLocaleString()} Google reviews</span>
+    <Star size={compact ? 12 : 19} fill="currentColor" className="text-[var(--color-gold-light)]" />
+    <strong className={compact ? 'text-xs font-bold tabular-nums' : 'editorial-font text-4xl'}>{profile.rating?.toFixed(1) ?? '—'}</strong>
+    <span className={compact ? 'text-[10px] text-white/65' : 'text-xs text-white/60'}>{compact ? `· ${profile.review_count.toLocaleString()} reviews` : `/ 5 · ${profile.review_count.toLocaleString()} Google reviews`}</span>
   </span>
 }
 
 export function GoogleRatingStrip({ profile }: { profile: GoogleBusinessProfileData }) {
-  return <div className="flex min-h-9 flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-[var(--color-obsidian)] px-4 py-2 text-white sm:justify-end sm:px-8 lg:px-20">
-    <span className="text-[9px] tracking-[.16em] text-white/50">{profile.is_live ? 'GOOGLE RATING' : 'GOOGLE RATING · SNAPSHOT'}</span>
-    <RatingValue profile={profile} compact />
-    <a href={profile.maps_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[9px] tracking-wide text-[var(--color-gold-light)] hover:text-white">VIEW ON GOOGLE <ArrowUpRight size={11} /></a>
+  return <div className="relative z-[51] border-b border-[var(--color-gold)]/15 bg-[#0b0a09] text-white">
+    <div className="mx-auto flex min-h-[42px] max-w-[1440px] flex-wrap items-center justify-between gap-x-5 gap-y-2 px-5 py-2 sm:px-9 lg:px-16">
+      <span className="hidden items-center gap-2 text-[9px] font-medium tracking-[.2em] text-white/45 sm:inline-flex"><MapPin size={11} className="text-[var(--color-gold-light)]"/> BOLE · ADDIS ABABA · ETHIOPIA</span>
+      <div className="flex flex-1 flex-wrap items-center justify-center gap-x-3 gap-y-1 sm:flex-none sm:justify-end">
+        <span className="text-[8px] font-semibold tracking-[.17em] text-white/45">{profile.is_live ? 'GOOGLE RATING' : 'GOOGLE RATING · SNAPSHOT'}</span>
+        <RatingValue profile={profile} compact />
+        <a href={profile.maps_url} target="_blank" rel="noreferrer" className="ml-1 inline-flex items-center gap-1 border-l border-white/15 pl-3 text-[9px] font-semibold tracking-[.12em] text-[var(--color-gold-light)] transition hover:text-white">VIEW ON GOOGLE <ArrowUpRight size={11}/></a>
+      </div>
+    </div>
   </div>
 }
 
@@ -70,26 +67,15 @@ export function GoogleReviewsSection({ profile }: { profile: GoogleBusinessProfi
       <div>
         <p className="eyebrow mb-5 text-[var(--color-gold-light)]">Guest feedback · Google</p>
         <h2 className="editorial-font text-5xl leading-tight sm:text-6xl">Real stays.<br /><em className="font-normal text-[var(--color-gold-light)]">Shared experiences.</em></h2>
-        <div className="mt-8 border-y border-white/15 py-6">
-          <RatingValue profile={profile} />
-          <p className="mt-3 text-[10px] text-white/45">{profile.is_live ? 'Live rating from Google Places' : 'Latest verified Google Maps listing snapshot · Live updates require the Google Places API key'}</p>
-        </div>
+        <div className="mt-8 border-y border-white/15 py-6"><RatingValue profile={profile} /><p className="mt-3 text-[10px] text-white/45">{profile.is_live ? 'Live rating from Google Places' : 'Latest verified Google Maps listing snapshot · Live updates require the Google Places API key'}</p></div>
         <p className="mt-6 max-w-lg text-sm leading-7 text-white/60">Explore guest reviews, current photos and the latest listing information directly on Google. Reviews and photos remain hosted by Google, so visitors always see the original listing.</p>
         <a href={profile.maps_url} target="_blank" rel="noreferrer" className="gold-button mt-8">READ GOOGLE REVIEWS <ArrowUpRight className="ml-3 inline" size={14} /></a>
         <p className="mt-7 flex items-start gap-2 text-xs leading-6 text-white/55"><MapPin size={15} className="mt-1 shrink-0 text-[var(--color-gold-light)]" />{profile.address}</p>
         <a href={`tel:${profile.phone.replaceAll(' ', '')}`} className="mt-2 inline-block text-xs text-white/65 hover:text-[var(--color-gold-light)]">{profile.phone}</a>
       </div>
-      <div className="min-h-[320px] overflow-hidden border border-[var(--color-gold)]/25 bg-[var(--color-obsidian)] sm:min-h-[430px]">
+      <div className="min-h-[320px] overflow-hidden border border-[var(--color-gold)]/25 bg-[var(--color-obsidian)] shadow-2xl shadow-black/20 sm:min-h-[430px]">
         <iframe title="Eyomer Hotel location on Google Maps" src="https://www.google.com/maps?output=embed&q=place_id:ChIJsQlf11aFSxYRY7hiaXT0FL8" loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-[320px] w-full border-0 sm:h-[430px]" allowFullScreen />
       </div>
     </div>
   </section>
-}
-
-export function GoogleFooterRating({ profile }: { profile: GoogleBusinessProfileData }) {
-  return <div className="mt-7 border-l border-[var(--color-gold)]/50 pl-4">
-    <p className="eyebrow mb-2 text-[var(--color-gold-light)]">{profile.is_live ? "Live Google rating" : "Google rating snapshot"}</p>
-    <RatingValue profile={profile} compact />
-    <a href={profile.maps_url} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-[9px] tracking-wide text-[var(--color-gold-light)] hover:text-white">REVIEWS & PHOTOS <ArrowUpRight size={11} /></a>
-  </div>
 }
