@@ -12,18 +12,32 @@
   --color-sand: #d9b98c;
   --color-ivory: #f7f4ec;
   --color-ink: #252a28;
-  --color-muted: #727873;
+  --color-muted: #626b65;
   --color-line: #e7e1d5;
   --font-display: 'Playfair Display', Georgia, serif;
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 body { margin: 0; min-width: 320px; }
 button, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
 ::selection { color: white; background: var(--color-forest); }
 .display-font { font-family: var(--font-display); }
 .eyebrow { letter-spacing: .22em; text-transform: uppercase; font-size: .68rem; font-weight: 700; }
-.section-pad { padding: 6.5rem max(6vw, calc((100vw - 1320px) / 2)); }
+.section-pad { padding: 6.5rem max(7.5vw, calc((100vw - 1360px) / 2)); }
 .image-overlay { background: linear-gradient(180deg, rgba(10,25,21,.06) 10%, rgba(10,25,21,.72) 100%); }
-@media (max-width: 640px) { .section-pad { padding: 4.5rem 1.25rem; } }
+
+/* Quiet, slim scrollbars keep the page feeling light without hiding scroll position. */
+* { scrollbar-width: thin; scrollbar-color: rgba(23, 61, 53, .35) transparent; }
+*::-webkit-scrollbar { width: 5px; height: 5px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { border-radius: 999px; background: rgba(23, 61, 53, .32); }
+*::-webkit-scrollbar-thumb:hover { background: rgba(23, 61, 53, .58); }
+
+@media (max-width: 900px) {
+  .section-pad { padding-left: 2rem; padding-right: 2rem; }
+}
+@media (max-width: 640px) {
+  .section-pad { padding: 4.5rem 1.25rem; }
+}

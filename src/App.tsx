@@ -1,9 +1,8 @@
 import { useState } from 'react'
 import ReservationForm from './ReservationForm'
-import {
-  ArrowDown, ArrowRight, ArrowUpRight, Clock3,
-  Instagram, MapPin, Menu, Phone, Plane, Sparkles, Waves, X,
-} from 'lucide-react'
+import SiteHeader from './components/SiteHeader'
+import RoomCard from './components/RoomCard'
+import { ArrowDown, ArrowRight, ArrowUpRight, Clock3, Instagram, MapPin, Phone, Plane, Sparkles, Waves } from 'lucide-react'
 
 const photos = {
   hero: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=2200&q=88',
@@ -15,11 +14,11 @@ const photos = {
 }
 
 const rooms = [
-  { name: 'Standard Room', detail: 'A welcoming retreat for the essential comforts.', rate: 'From $50', image: photos.room },
-  { name: 'Standard Double', detail: 'A little more room to settle in together.', rate: 'From $55', image: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=85' },
-  { name: 'Deluxe Room', detail: 'Thoughtful details and extra space to unwind.', rate: 'From $60', image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=85' },
-  { name: 'Junior Suite', detail: 'Room to relax, work and make yourself at home.', rate: 'From $80', image: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=85' },
-  { name: 'Twin Bed Room', detail: 'A comfortable stay for friends or colleagues.', rate: 'From $80', image: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=85' },
+  { name: 'Standard Room', detail: 'A welcoming retreat for the essential comforts.', image: photos.room },
+  { name: 'Standard Double', detail: 'A little more room to settle in together.', image: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=85' },
+  { name: 'Deluxe Room', detail: 'Thoughtful details and extra space to unwind.', image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=85' },
+  { name: 'Junior Suite', detail: 'Room to relax, work and make yourself at home.', image: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=85' },
+  { name: 'Twin Bed Room', detail: 'A comfortable stay for friends or colleagues.', image: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=85' },
 ]
 
 const experiences = [
@@ -29,11 +28,16 @@ const experiences = [
 ]
 
 function App() {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const closeMenu = () => setMenuOpen(false)
+  const [reservationOpen, setReservationOpen] = useState(false)
+  const [selectedRoom, setSelectedRoom] = useState<string | undefined>()
+  const openReservation = (roomName?: string) => {
+    setSelectedRoom(roomName)
+    setReservationOpen(true)
+  }
+
   const nav = [
-    ['Our hotel', '#story'], ['Rooms', '#rooms'], ['Experiences', '#experiences'],
-    ['Meetings', '#meetings'], ['Reservations', '#reservation'], ['Contact', '#contact'],
+    ['Our hotel', '#story'], ['Rooms & suites', '#rooms'], ['Experiences', '#experiences'],
+    ['Meetings', '#meetings'], ['Contact', '#contact'],
   ]
 
   return (
@@ -42,39 +46,19 @@ function App() {
         A WARM WELCOME IN THE HEART OF ADDIS ABABA <span className="mx-2 text-[var(--color-gold)]">✦</span> BOLE, ETHIOPIA
       </div>
 
-      <header className="absolute z-30 flex w-full items-center justify-between border-b border-white/20 px-5 py-5 text-white md:px-12 lg:px-20">
-        <a href="#home" aria-label="Eyomer Hotel home" className="group flex items-center gap-3">
-          <span className="display-font flex h-11 w-11 items-center justify-center rounded-full border border-[var(--color-gold)] text-xl text-[var(--color-gold)]">E</span>
-          <span className="leading-none">
-            <span className="display-font block text-xl tracking-[.16em]">EYOMER</span>
-            <span className="mt-1 block text-[8px] tracking-[.38em] text-white/65">HOTEL · ADDIS ABABA</span>
-          </span>
-        </a>
-        <nav className="hidden items-center gap-8 lg:flex">
-          {nav.map(([label, href]) => <a key={label} href={href} className="text-[12px] font-medium text-white/85 transition hover:text-[var(--color-gold)]">{label}</a>)}
-          <a href="#contact" className="border border-[var(--color-gold)] px-5 py-3 text-[10px] font-bold tracking-[.16em] text-white transition hover:bg-[var(--color-gold)] hover:text-[var(--color-forest-dark)]">ENQUIRE NOW <ArrowUpRight className="ml-2 inline" size={13} /></a>
-        </nav>
-        <button onClick={() => setMenuOpen(!menuOpen)} className="rounded-full border border-white/40 p-2 lg:hidden" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen}>
-          {menuOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
-      </header>
-
-      {menuOpen && <nav className="absolute inset-x-0 top-[105px] z-40 flex flex-col bg-[var(--color-forest-dark)] px-7 py-5 text-white shadow-xl lg:hidden">
-        {nav.map(([label, href]) => <a key={label} href={href} onClick={closeMenu} className="border-b border-white/10 py-4 text-sm">{label}</a>)}
-        <a href="#contact" onClick={closeMenu} className="py-4 text-sm text-[var(--color-gold)]">Make an enquiry ↗</a>
-      </nav>}
+      <SiteHeader onReserve={() => openReservation()} />
 
       <section id="home" className="relative flex min-h-[760px] items-end overflow-hidden bg-[var(--color-forest-dark)] pb-16 pt-40 text-white sm:min-h-[820px] sm:pb-24">
         <img src={photos.hero} alt="An inviting luxury hotel pool surrounded by greenery" className="absolute inset-0 h-full w-full object-cover" />
         <div className="image-overlay absolute inset-0" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,28,23,.65),transparent_85%)]" />
-        <div className="relative mx-auto w-full max-w-[1320px] px-6 md:px-12">
+        <div className="relative mx-auto w-full max-w-[1440px] px-7 sm:px-9 md:px-14 lg:px-20 xl:px-24">
           <div className="max-w-3xl">
             <p className="eyebrow mb-7 text-[var(--color-sand)]">Your Addis Ababa story begins here</p>
             <h1 className="display-font text-[clamp(3.5rem,8vw,7.6rem)] leading-[.99] tracking-[-.045em]">Stay a little<br /><em className="font-normal text-[var(--color-sand)]">closer</em> to it all.</h1>
             <p className="mt-8 max-w-lg text-sm leading-7 text-white/80 sm:text-base">A welcoming boutique stay in Bole, where thoughtful hospitality, comfortable rooms and the spirit of Addis come together.</p>
             <div className="mt-10 flex flex-wrap items-center gap-5">
-              <a href="#contact" className="bg-[var(--color-gold)] px-7 py-4 text-[10px] font-bold tracking-[.18em] text-[var(--color-forest-dark)] transition hover:bg-white">PLAN YOUR STAY <ArrowUpRight className="ml-4 inline" size={14} /></a>
+              <button type="button" onClick={() => openReservation()} className="bg-[var(--color-gold)] px-7 py-4 text-[10px] font-bold tracking-[.18em] text-[var(--color-forest-dark)] transition hover:bg-white">RESERVE A ROOM <ArrowUpRight className="ml-4 inline" size={14} /></button>
               <a href="#story" className="flex items-center gap-3 text-xs font-medium text-white/85"><span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/50"><ArrowDown size={15} /></span> Discover Eyomer</a>
             </div>
           </div>
@@ -112,20 +96,10 @@ function App() {
           <div><p className="eyebrow mb-4 text-[var(--color-forest)]">Rest well</p><h2 className="display-font text-4xl tracking-[-.03em] sm:text-5xl">Rooms & <em className="font-normal text-[var(--color-forest)]">suites</em></h2></div>
           <p className="max-w-md text-sm leading-7 text-[var(--color-muted)]">Find the space that feels right. From considered essentials to extra room to unwind, every stay begins with comfort.</p>
         </div>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {rooms.map((room, index) => <article key={room.name} className={index === 0 ? 'group lg:col-span-2' : 'group'}>
-            <div className="relative overflow-hidden">
-              <img src={room.image} alt={room.name} className="h-[260px] w-full object-cover transition duration-700 group-hover:scale-105 sm:h-[300px]" />
-              <span className="absolute left-4 top-4 bg-white/90 px-3 py-2 text-[9px] font-bold tracking-[.15em] text-[var(--color-forest)]">0{index + 1} / 05</span>
-            </div>
-            <div className="flex items-start justify-between gap-3 border-b border-[var(--color-line)] py-5">
-              <div><h3 className="display-font text-2xl text-[var(--color-ink)]">{room.name}</h3><p className="mt-2 text-xs leading-6 text-[var(--color-muted)]">{room.detail}</p></div>
-              <span className="whitespace-nowrap pt-1 text-[11px] font-semibold text-[var(--color-forest)]">{room.rate}<span className="block pt-1 text-[9px] font-normal text-[var(--color-muted)]">per night*</span></span>
-            </div>
-          </article>)}
+        <div className="grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {rooms.map((room, index) => <RoomCard key={room.name} room={room} index={index} featured={index === 0} onReserve={openReservation} />)}
         </div>
-        <p className="mt-6 text-[10px] leading-5 text-[var(--color-muted)]">*Rates are indicative of those currently advertised by the hotel and may change. Please contact our reservations team to confirm availability, current rates, taxes and inclusions.</p>
-        <div className="mt-9 text-center"><a href="#contact" className="inline-flex items-center gap-3 border border-[var(--color-forest)] px-7 py-4 text-[10px] font-bold tracking-[.16em] text-[var(--color-forest)] transition hover:bg-[var(--color-forest)] hover:text-white">ENQUIRE ABOUT A ROOM <ArrowUpRight size={14} /></a></div>
+        <p className="mt-7 max-w-3xl text-xs leading-6 text-[var(--color-muted)]">Room rates vary by date, occupancy and availability. Our reservations team will provide the current rate and applicable inclusions when responding to your request.</p>
       </section>
 
       <section id="experiences" className="section-pad bg-[var(--color-forest-dark)] text-white">
@@ -153,7 +127,7 @@ function App() {
         </div>
       </section>
 
-      <ReservationForm />
+      {reservationOpen && <ReservationForm selectedRoom={selectedRoom} onClose={() => setReservationOpen(false)} />}
 
       <section className="section-pad bg-white">
         <div className="mx-auto max-w-4xl text-center">
@@ -166,7 +140,7 @@ function App() {
       <section id="contact" className="section-pad bg-[var(--color-ivory)]">
         <div className="grid gap-14 lg:grid-cols-[1fr_.8fr]">
           <div><p className="eyebrow mb-5 text-[var(--color-forest)]">We look forward to welcoming you</p><h2 className="display-font text-5xl leading-tight sm:text-6xl">Your stay<br /><em className="font-normal text-[var(--color-forest)]">starts here.</em></h2><p className="mt-7 max-w-md text-sm leading-8 text-[var(--color-muted)]">Tell us a little about your plans. Our reservations team will be happy to help with room availability, rates and airport transfer enquiries.</p>
-            <a href="#reservation" className="mt-9 inline-flex items-center gap-3 bg-[var(--color-forest)] px-7 py-4 text-[10px] font-bold tracking-[.16em] text-white transition hover:bg-[var(--color-forest-dark)]">REQUEST A RESERVATION <ArrowUpRight size={14} /></a>
+            <button type="button" onClick={() => openReservation()} className="mt-9 inline-flex items-center gap-3 bg-[var(--color-forest)] px-7 py-4 text-[10px] font-bold tracking-[.16em] text-white transition hover:bg-[var(--color-forest-dark)]">RESERVE A ROOM <ArrowUpRight size={14} /></button>
           </div>
           <div className="border-t border-[var(--color-line)] pt-7 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0">
             <p className="eyebrow mb-8 text-[var(--color-forest)]">Find us in Addis</p>
@@ -181,12 +155,12 @@ function App() {
       </section>
 
       <footer className="bg-[var(--color-forest-dark)] px-6 py-12 text-white md:px-12 lg:px-20">
-        <div className="mx-auto flex max-w-[1320px] flex-col justify-between gap-10 border-b border-white/15 pb-10 md:flex-row md:items-end">
+        <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-10 border-b border-white/15 pb-10 md:flex-row md:items-end">
           <div><a href="#home" className="display-font text-3xl tracking-[.16em]">EYOMER</a><p className="mt-2 text-[9px] tracking-[.35em] text-white/50">HOTEL · ADDIS ABABA</p><p className="mt-5 text-xs text-white/60">Serving with EXCELLENCE!</p></div>
           <div className="flex flex-wrap gap-x-7 gap-y-3 text-[10px] text-white/65">{nav.map(([label, href]) => <a key={label} href={href} className="hover:text-[var(--color-gold)]">{label}</a>)}</div>
           <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram" className="text-white/70 hover:text-[var(--color-gold)]"><Instagram size={19} /></a>
         </div>
-        <div className="mx-auto flex max-w-[1320px] flex-col justify-between gap-3 pt-6 text-[9px] tracking-[.08em] text-white/40 sm:flex-row"><span>© {new Date().getFullYear()} EYOMER HOTEL. ALL RIGHTS RESERVED.</span><span>BOLE · ADDIS ABABA · ETHIOPIA</span></div>
+        <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-3 pt-6 text-[9px] tracking-[.08em] text-white/40 sm:flex-row"><span>© {new Date().getFullYear()} EYOMER HOTEL. ALL RIGHTS RESERVED.</span><span>BOLE · ADDIS ABABA · ETHIOPIA</span></div>
       </footer>
     </main>
   )
