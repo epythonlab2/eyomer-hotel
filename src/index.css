@@ -18,6 +18,12 @@
   --color-ink: #29231e;
   --color-muted: #716a61;
   --color-line: #e4ddd1;
+  /* Compatibility aliases used by the existing reservation and room components. */
+  --color-forest: #9e7d3f;
+  --color-forest-dark: #12100e;
+  --color-gold: #c5a059;
+  --color-sand: #d8b878;
+  --color-ivory: #fdfbf7;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
