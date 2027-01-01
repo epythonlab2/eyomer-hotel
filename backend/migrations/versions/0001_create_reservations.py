@@ -5,6 +5,7 @@ Revises:
 """
 
 from typing import Sequence
+
 from alembic import op
 import sqlalchemy as sa
 
@@ -27,12 +28,11 @@ def upgrade() -> None:
         sa.Column("check_out", sa.Date(), nullable=False),
         sa.Column("arrival_time", sa.Time(), nullable=True),
         sa.Column("adults", sa.Integer(), nullable=False),
-        sa.Column("children", sa.Integer(), nullable=False, server_default="0"),
-        sa.Column("airport_transfer", sa.Boolean(), nullable=False, server_default=sa.false()),
+        sa.Column("children", sa.Integer(), nullable=False),
+        sa.Column("airport_transfer", sa.Boolean(), nullable=False),
         sa.Column("message", sa.Text(), nullable=True),
-        sa.Column("status", sa.String(length=20), nullable=False, server_default="pending"),
+        sa.Column("status", sa.String(length=20), nullable=False),
         sa.Column("created_at", sa.DateTime(timezone=True), nullable=False),
-        sa.UniqueConstraint("reference", name="uq_reservations_reference"),
     )
     op.create_index("ix_reservations_reference", "reservations", ["reference"], unique=True)
     op.create_index("ix_reservations_status", "reservations", ["status"])
