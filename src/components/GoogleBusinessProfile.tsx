@@ -29,7 +29,8 @@ export function useGoogleBusinessProfile() {
   const [profile, setProfile] = useState(fallbackProfile)
 
   useEffect(() => {
-    const apiBase = import.meta.env.VITE_API_BASE_URL?.replace(/\\/$/, '') ?? ''
+    const configuredBase = import.meta.env.VITE_API_BASE_URL ?? ''
+    const apiBase = configuredBase.endsWith('/') ? configuredBase.slice(0, -1) : configuredBase
     const controller = new AbortController()
     fetch(`${apiBase}/api/public/google-business`, { signal: controller.signal })
       .then((response) => {
@@ -76,7 +77,7 @@ export function GoogleReviewsSection({ profile }: { profile: GoogleBusinessProfi
         <p className="mt-6 max-w-lg text-sm leading-7 text-white/60">Explore guest reviews, current photos and the latest listing information directly on Google. Reviews and photos remain hosted by Google, so visitors always see the original listing.</p>
         <a href={profile.maps_url} target="_blank" rel="noreferrer" className="gold-button mt-8">READ GOOGLE REVIEWS <ArrowUpRight className="ml-3 inline" size={14} /></a>
         <p className="mt-7 flex items-start gap-2 text-xs leading-6 text-white/55"><MapPin size={15} className="mt-1 shrink-0 text-[var(--color-gold-light)]" />{profile.address}</p>
-        <a href={`tel:${profile.phone.replace(/\\s/g, '')}`} className="mt-2 inline-block text-xs text-white/65 hover:text-[var(--color-gold-light)]">{profile.phone}</a>
+        <a href={`tel:${profile.phone.replaceAll(' ', '')}`} className="mt-2 inline-block text-xs text-white/65 hover:text-[var(--color-gold-light)]">{profile.phone}</a>
       </div>
       <div className="min-h-[320px] overflow-hidden border border-[var(--color-gold)]/25 bg-[var(--color-obsidian)] sm:min-h-[430px]">
         <iframe title="Eyomer Hotel location on Google Maps" src="https://www.google.com/maps?output=embed&q=place_id:ChIJsQlf11aFSxYRY7hiaXT0FL8" loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-[320px] w-full border-0 sm:h-[430px]" allowFullScreen />
