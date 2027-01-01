@@ -2,7 +2,7 @@ import { useState } from 'react'
 import ReservationForm from './ReservationForm'
 import SiteHeader from './components/SiteHeader'
 import RoomCard from './components/RoomCard'
-import { ArrowDown, ArrowRight, ArrowUpRight, MapPin } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { GoogleRatingStrip, GoogleReviewsSection, useGoogleBusinessProfile } from './components/GoogleBusinessProfile'
 
 const photos = {
@@ -39,7 +39,7 @@ function App() {
         <div className="hero-overlay absolute inset-0" />
         <div className="relative mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-20">
           <div className="max-w-3xl">
-            <p className="eyebrow mb-7 text-[var(--color-gold-light)]">Bole, Addis Ababa · Ethiopia</p>
+            
             <h1 className="editorial-font text-[clamp(3.8rem,8vw,7.8rem)] leading-[.88] tracking-[-.045em]">Timeless serenity<br /><em className="font-normal text-[var(--color-gold-light)]">in the heart of Bole.</em></h1>
             <p className="mt-8 max-w-xl text-sm leading-8 text-white/90 sm:text-base">A refined urban sanctuary shaped by contemporary Ethiopian character, intimate hospitality and the warmth of Addis Ababa.</p>
             <div className="mt-10 flex flex-wrap items-center gap-6">
@@ -79,7 +79,7 @@ function App() {
       <GoogleReviewsSection profile={googleProfile} />
 
       {reservationOpen&&<ReservationForm selectedRoom={selectedRoom} onClose={()=>setReservationOpen(false)}/>}
-      <footer id="contact" className="bg-[var(--color-obsidian)] px-6 py-14 text-white md:px-12 lg:px-20"><div className="mx-auto grid max-w-[1440px] gap-12 border-b border-white/10 pb-12 md:grid-cols-[1.2fr_.8fr_1fr]"><div><a href="#home" className="editorial-font text-4xl tracking-[.18em]">EYOMER</a><p className="mt-2 text-[10px] font-semibold tracking-[.22em] text-[var(--color-gold-light)]">BOLE · ADDIS ABABA</p><p className="mt-6 max-w-xs text-xs leading-7 text-white/75">Contemporary boutique hospitality in Bole, Addis Ababa. Reservations are confirmed directly by our team, with no online payment.</p></div><div><p className="eyebrow mb-6 text-[var(--color-gold-light)]">Explore</p><div className="grid gap-3 text-xs text-white/80"><a href="#story">Our story</a><a href="#rooms">Rooms & suites</a><a href="#dining">Dining</a><a href="#experiences">Experiences</a></div></div><div><p className="eyebrow mb-6 text-[var(--color-gold-light)]">Reservations & location</p><p className="text-xs leading-7 text-white/80">{googleProfile.address}<br/><a href={`tel:${googleProfile.phone.replaceAll(' ', '')}`} className="hover:text-[var(--color-gold-light)]">{googleProfile.phone}</a><br/><a href="mailto:reservation@eyomerhotel.com" className="hover:text-[var(--color-gold-light)]">reservation@eyomerhotel.com</a></p><a href={googleProfile.maps_url} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 text-[11px] font-semibold tracking-[.1em] text-[var(--color-gold-light)]">FIND THE HOTEL <ArrowUpRight size={13}/></a></div></div><div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-3 pt-6 text-[9px] tracking-[.1em] text-white/65 sm:flex-row"><span>© {new Date().getFullYear()} EYOMER HOTEL. ALL RIGHTS RESERVED.</span><span>BOLE · ADDIS ABABA · ETHIOPIA</span></div></footer>
+      <footer id="contact" className="bg-[var(--color-obsidian)] px-6 py-14 text-white md:px-12 lg:px-20"><div className="mx-auto grid max-w-[1440px] gap-12 border-b border-white/10 pb-12 md:grid-cols-[1.2fr_.8fr_1fr]"><div><a href="#home" className="editorial-font text-4xl tracking-[.18em]">EYOMER</a><p className="mt-2 text-[10px] font-semibold tracking-[.22em] text-[var(--color-gold-light)]">BOLE · ADDIS ABABA</p><p className="mt-6 max-w-xs text-xs leading-7 text-white/75">Contemporary boutique hospitality in Bole, Addis Ababa. Reservations are confirmed directly by our team, with no online payment.</p></div><div><p className="eyebrow mb-6 text-[var(--color-gold-light)]">Explore</p><div className="grid gap-3 text-xs text-white/80"><a href="#story">Our story</a><a href="#rooms">Rooms & suites</a><a href="#dining">Dining</a><a href="#experiences">Experiences</a></div></div><div><p className="eyebrow mb-6 text-[var(--color-gold-light)]">Reservations & location</p><p className="text-xs leading-7 text-white/80">{googleProfile.address}<br/><a href={`tel:${googleProfile.phone.replaceAll(' ', '')}`} className="hover:text-[var(--color-gold-light)]">{googleProfile.phone}</a><br/><a href="mailto:reservation@eyomerhotel.com" className="hover:text-[var(--color-gold-light)]">reservation@eyomerhotel.com</a></p><a href={googleProfile.maps_url} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 text-[11px] font-semibold tracking-[.1em] text-[var(--color-gold-light)]">FIND THE HOTEL <ArrowUpRight size={13}/></a></div></div><div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-3 pt-6 text-[9px] tracking-[.1em] text-white/65 sm:flex-row"><span>© {new Date().getFullYear()} EYOMER HOTEL. ALL RIGHTS RESERVED.</span></div></footer>
     </main>
   )
 }
