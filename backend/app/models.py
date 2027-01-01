@@ -1,7 +1,7 @@
 from datetime import date, datetime, time, timezone
 from uuid import uuid4
 
-from sqlalchemy import Boolean, Date, DateTime, Integer, String, Text, Time
+from sqlalchemy import Boolean, CheckConstraint, Date, DateTime, Integer, String, Text, Time, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .database import Base
@@ -29,3 +29,16 @@ class Reservation(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
     )
+
+
+class RoomInventory(Base):
+    __tablename__ = "room_inventory"
+    __table_args__ = (
+        UniqueConstraint("room_type", name="uq_room_inventory_room_type"),
+        CheckConstraint("total_rooms >= 0", name="ck_room_inventory_total_nonnegative"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    room_type: Mapped[str] = mapped_column(String(60), nullable=False)
+    total_rooms: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
