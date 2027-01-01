@@ -3,7 +3,6 @@ import {
   ArrowDown, ArrowRight, ArrowUpRight, Clock3,
   Instagram, MapPin, Menu, Phone, Plane, Sparkles, Waves, X,
 } from 'lucide-react'
-} from 'lucide-react'
 
 const photos = {
   hero: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=2200&q=88',
