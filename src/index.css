@@ -5,6 +5,8 @@
   color: #1b1815;
   background: #f7f3ec;
   font-synthesis: none;
+  font-size: 16px;
+  line-height: 1.6;
   text-rendering: optimizeLegibility;
   --color-obsidian: #12100e;
   --color-charcoal: #1b1815;
@@ -14,10 +16,10 @@
   --color-stone: #e4ddd1;
   --color-gold: #c5a059;
   --color-gold-light: #d8b878;
-  --color-gold-dark: #9e7d3f;
+  --color-gold-dark: #76551f;
   --color-ink: #29231e;
-  --color-muted: #716a61;
-  --color-line: #e4ddd1;
+  --color-muted: #5c554c;
+  --color-line: #d8cfc1;
   /* Compatibility aliases used by the existing reservation and room components. */
   --color-forest: #9e7d3f;
   --color-forest-dark: #12100e;
@@ -32,18 +34,18 @@ button, a { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
 ::selection { color: #12100e; background: #d8b878; }
 .editorial-font { font-family: 'Cormorant Garamond', Georgia, serif; }
-.eyebrow { letter-spacing: .22em; text-transform: uppercase; font-size: .65rem; font-weight: 600; }
+.eyebrow { letter-spacing: .16em; text-transform: uppercase; font-size: .72rem; line-height: 1.5; font-weight: 700; }
 .section-pad { padding: 6.5rem max(7.5vw, calc((100vw - 1360px) / 2)); }
 .hero-overlay { background: linear-gradient(180deg, rgba(18,16,14,.36) 0%, rgba(18,16,14,.18) 35%, rgba(18,16,14,.92) 100%); }
-.gold-button { display: inline-flex; align-items: center; justify-content: center; background: var(--color-gold); padding: 1rem 1.55rem; color: var(--color-obsidian); font-size: 10px; font-weight: 700; letter-spacing: .14em; transition: background .2s ease; }
+.gold-button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; background: var(--color-gold); padding: 1rem 1.55rem; color: var(--color-obsidian); font-size: 11px; font-weight: 700; letter-spacing: .1em; transition: background .2s ease; }
 .gold-button:hover { background: var(--color-gold-light); }
-.booking-label { display: block; color: var(--color-gold-light); font-size: 9px; font-weight: 700; letter-spacing: .13em; }
+.booking-label { display: block; color: #f0d49d; font-size: 11px; font-weight: 700; letter-spacing: .13em; }
 .booking-label input, .booking-label select { display: block; width: 100%; margin-top: .6rem; border: 1px solid rgba(255,255,255,.17); background: rgba(255,255,255,.05); padding: .8rem .7rem; color: white; font: inherit; font-size: 12px; letter-spacing: normal; outline: none; }
 .booking-label select option { color: #1b1815; }
-.filter-button, .filter-active { border: 1px solid #cfc5b5; padding: .65rem 1rem; font-size: 10px; letter-spacing: .06em; transition: all .2s ease; }
+.filter-button, .filter-active { border: 1px solid #b9ad9c; padding: .7rem 1rem; font-size: 12px; letter-spacing: .06em; transition: all .2s ease; }
 .filter-button { color: #716a61; background: transparent; }
 .filter-active { color: #fdfbf7; background: #26211d; border-color: #26211d; }
-.language-button, .language-active { border: 1px solid rgba(216,184,120,.4); padding: .65rem 1rem; font-size: 11px; }
+.language-button, .language-active { border: 1px solid rgba(216,184,120,.55); padding: .7rem 1rem; font-size: 12px; }
 .language-button { color: rgba(255,255,255,.65); }
 .language-active { color: #12100e; background: #d8b878; border-color: #d8b878; }
 * { scrollbar-width: thin; scrollbar-color: rgba(158,125,63,.55) transparent; }
