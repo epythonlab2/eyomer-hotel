@@ -22,6 +22,7 @@ postgresql+psycopg://user:password@localhost:5432/eyomer
 ## Endpoints
 
 - `GET /api/health`
+- `GET /api/public/google-business`
 - `POST /api/reservations`
 
 Reservation requests are saved with `pending` status. A successful API response means the request was received, not that a room is reserved or confirmed.
@@ -45,3 +46,7 @@ Staff-facing inventory management and reservation confirmation endpoints will be
 - The public API does not expose staff reservation listing or status changes.
 - Capacity validation is a backend service for use by the future staff confirmation workflow; the public request endpoint does not claim availability.
 - Configure production CORS origins explicitly before deployment.
+
+## Google Business Profile
+
+Set `GOOGLE_PLACES_API_KEY` in the backend environment to enable live Google rating, review-count, address, and phone updates. The public endpoint caches successful Places API responses for 15 minutes. Without a key, it returns a clearly labelled verified Google Maps snapshot. See `docs/GOOGLE-PLACES.md` for setup and key restrictions.
