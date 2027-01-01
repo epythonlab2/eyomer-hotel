@@ -2,23 +2,23 @@ import { useState } from 'react'
 import ReservationForm from './ReservationForm'
 import SiteHeader from './components/SiteHeader'
 import RoomCard from './components/RoomCard'
-import { ArrowDown, ArrowRight, ArrowUpRight, Clock3, Instagram, MapPin, Phone, Plane, Sparkles, Waves } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, Clock3, MapPin, Phone, Plane, Sparkles, Waves } from 'lucide-react'
 
 const photos = {
-  hero: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=2200&q=88',
-  room: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1100&q=85',
-  dining: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1100&q=85',
-  pool: 'https://images.unsplash.com/photo-1572331165267-854da2b10ccc?auto=format&fit=crop&w=1400&q=85',
-  wellness: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1100&q=85',
-  meeting: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1100&q=85',
+  hero: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1600&q=75',
+  room: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=72',
+  dining: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=72',
+  pool: 'https://images.unsplash.com/photo-1572331165267-854da2b10ccc?auto=format&fit=crop&w=1000&q=72',
+  wellness: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=72',
+  meeting: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=72',
 }
 
 const rooms = [
   { name: 'Standard Room', detail: 'A welcoming retreat for the essential comforts.', image: photos.room },
-  { name: 'Standard Double', detail: 'A little more room to settle in together.', image: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=85' },
-  { name: 'Deluxe Room', detail: 'Thoughtful details and extra space to unwind.', image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=85' },
-  { name: 'Junior Suite', detail: 'Room to relax, work and make yourself at home.', image: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=85' },
-  { name: 'Twin Bed Room', detail: 'A comfortable stay for friends or colleagues.', image: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=85' },
+  { name: 'Standard Double', detail: 'A little more room to settle in together.', image: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=700&q=68' },
+  { name: 'Deluxe Room', detail: 'Thoughtful details and extra space to unwind.', image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=68' },
+  { name: 'Junior Suite', detail: 'Room to relax, work and make yourself at home.', image: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=700&q=68' },
+  { name: 'Twin Bed Room', detail: 'A comfortable stay for friends or colleagues.', image: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=700&q=68' },
 ]
 
 const experiences = [
@@ -49,7 +49,7 @@ function App() {
       <SiteHeader onReserve={() => openReservation()} />
 
       <section id="home" className="relative flex min-h-[760px] items-end overflow-hidden bg-[var(--color-forest-dark)] pb-16 pt-40 text-white sm:min-h-[820px] sm:pb-24">
-        <img src={photos.hero} alt="An inviting luxury hotel pool surrounded by greenery" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={photos.hero} alt="An inviting luxury hotel pool surrounded by greenery" className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" loading="eager" decoding="async" />
         <div className="image-overlay absolute inset-0" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,28,23,.65),transparent_85%)]" />
         <div className="relative mx-auto w-full max-w-[1440px] px-7 sm:px-9 md:px-14 lg:px-20 xl:px-24">
@@ -73,9 +73,9 @@ function App() {
 
       <section id="story" className="section-pad grid gap-14 bg-[var(--color-ivory)] lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:gap-24">
         <div className="relative pb-10 pr-10">
-          <img src={photos.pool} alt="Rooftop pool at a boutique hotel" className="h-[470px] w-full object-cover sm:h-[560px]" />
+          <img src={photos.pool} alt="Rooftop pool at a boutique hotel" className="h-[470px] w-full object-cover sm:h-[560px]" loading="lazy" decoding="async" />
           <div className="absolute -bottom-1 right-0 w-[48%] border-[10px] border-[var(--color-ivory)]">
-            <img src={photos.dining} alt="Elegant restaurant dining setting" className="h-40 w-full object-cover sm:h-52" />
+            <img src={photos.dining} alt="Elegant restaurant dining setting" className="h-40 w-full object-cover sm:h-52" loading="lazy" decoding="async" />
           </div>
           <span className="display-font absolute -left-4 top-8 text-6xl text-[var(--color-gold)]/80">E.</span>
         </div>
@@ -106,7 +106,7 @@ function App() {
         <div className="mb-12 max-w-2xl"><p className="eyebrow mb-4 text-[var(--color-sand)]">More to experience</p><h2 className="display-font text-4xl leading-tight sm:text-5xl">Make your stay<br /><em className="font-normal text-[var(--color-sand)]">your own.</em></h2></div>
         <div className="grid gap-6 lg:grid-cols-3">
           {experiences.map((item) => <article key={item.no} className="group">
-            <div className="relative overflow-hidden"><img src={item.image} alt={item.title} className="h-[320px] w-full object-cover transition duration-700 group-hover:scale-105" /><span className="absolute bottom-4 left-4 bg-[var(--color-gold)] px-3 py-2 text-[9px] font-bold tracking-[.12em] text-[var(--color-forest-dark)]">{item.tag}</span></div>
+            <div className="relative overflow-hidden"><img src={item.image} alt={item.title} className="h-[320px] w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" decoding="async" /><span className="absolute bottom-4 left-4 bg-[var(--color-gold)] px-3 py-2 text-[9px] font-bold tracking-[.12em] text-[var(--color-forest-dark)]">{item.tag}</span></div>
             <div className="flex gap-5 border-b border-white/20 py-6"><span className="text-xs text-[var(--color-gold)]">{item.no}</span><div><h3 className="display-font text-2xl">{item.title}</h3><p className="mt-3 text-xs leading-6 text-white/65">{item.text}</p></div></div>
           </article>)}
         </div>
@@ -118,7 +118,7 @@ function App() {
       </section>
 
       <section id="meetings" className="grid bg-[var(--color-ivory)] lg:grid-cols-2">
-        <div className="min-h-[390px]"><img src={photos.meeting} alt="Elegant event and meeting space" className="h-full min-h-[390px] w-full object-cover" /></div>
+        <div className="min-h-[390px]"><img src={photos.meeting} alt="Elegant event and meeting space" className="h-full min-h-[390px] w-full object-cover" loading="lazy" decoding="async" /></div>
         <div className="flex flex-col justify-center px-7 py-16 sm:px-16 lg:px-20">
           <p className="eyebrow mb-5 text-[var(--color-forest)]">Gather at Eyomer</p>
           <h2 className="display-font text-4xl leading-tight sm:text-5xl">Good ideas<br />deserve <em className="font-normal text-[var(--color-forest)]">good spaces.</em></h2>
@@ -154,40 +154,29 @@ function App() {
         </div>
       </section>
 
-      <footer className="bg-[var(--color-forest-dark)] px-6 py-12 text-white md:px-12 lg:px-20">
-        <div className="mx-auto grid max-w-[1440px] gap-10 border-b border-white/15 pb-10 sm:grid-cols-2 lg:grid-cols-4">
+      <footer className="bg-[var(--color-forest-dark)] px-6 py-10 text-white md:px-12 lg:px-20">
+        <div className="mx-auto grid max-w-[1440px] gap-8 border-b border-white/15 pb-8 sm:grid-cols-[1fr_1.4fr_1fr]">
           <div>
             <a href="#home" className="display-font text-3xl tracking-[.16em]">EYOMER</a>
             <p className="mt-2 text-[9px] tracking-[.35em] text-white/50">HOTEL · ADDIS ABABA</p>
-            <p className="mt-5 text-xs text-white/60">Serving with EXCELLENCE!</p>
-            <div className="mt-6 flex gap-5 text-white/70">
-              <a href="https://www.facebook.com/Eyomerhotel" target="_blank" rel="noreferrer" aria-label="Facebook" className="hover:text-[var(--color-gold)]">Facebook</a>
-              <a href="https://www.instagram.com/eyomer_hotel/" target="_blank" rel="noreferrer" aria-label="Instagram" className="hover:text-[var(--color-gold)]">Instagram</a>
-            </div>
+            <p className="mt-4 text-xs text-white/60">Serving with EXCELLENCE!</p>
           </div>
           <div>
-            <h2 className="eyebrow mb-5 text-[var(--color-sand)]">Explore Eyomer</h2>
-            <div className="flex flex-col gap-3 text-xs text-white/65">{nav.map(([label, href]) => <a key={label} href={href} className="hover:text-[var(--color-gold)]">{label}</a>)}</div>
-          </div>
-          <div>
-            <h2 className="eyebrow mb-5 text-[var(--color-sand)]">Sister companies</h2>
-            <ul className="space-y-3 text-xs text-white/65">
-              <li>Royal Foam</li>
-              <li>Royal Furniture</li>
-              <li>Kingdom Real Estate</li>
-              <li>Miyona Construction</li>
+            <h2 className="eyebrow mb-4 text-[var(--color-sand)]">Sister companies</h2>
+            <ul className="grid grid-cols-2 gap-x-5 gap-y-3 text-xs text-white/65 sm:grid-cols-2">
+              <li>Royal Foam</li><li>Royal Furniture</li>
+              <li>Kingdom Real Estate</li><li>Miyona Construction</li>
             </ul>
           </div>
           <div>
-            <h2 className="eyebrow mb-5 text-[var(--color-sand)]">Stay connected</h2>
-            <div className="space-y-3 text-xs text-white/65">
-              <a href="tel:+25192440327" className="block hover:text-[var(--color-gold)]">+251 924 403 27</a>
-              <a href="tel:+251116166472" className="block hover:text-[var(--color-gold)]">+251 11 616 6472</a>
-              <a href="tel:+251116166387" className="block hover:text-[var(--color-gold)]">+251 11 616 6387</a>
+            <h2 className="eyebrow mb-4 text-[var(--color-sand)]">Follow Eyomer</h2>
+            <div className="flex flex-wrap gap-x-5 gap-y-3 text-xs text-white/65">
+              <a href="https://www.facebook.com/Eyomerhotel" target="_blank" rel="noreferrer" className="hover:text-[var(--color-gold)]">Facebook</a>
+              <a href="https://www.instagram.com/eyomer_hotel/" target="_blank" rel="noreferrer" className="hover:text-[var(--color-gold)]">Instagram</a>
             </div>
           </div>
         </div>
-        <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-3 pt-6 text-[9px] tracking-[.08em] text-white/40 sm:flex-row"><span>© {new Date().getFullYear()} EYOMER HOTEL. ALL RIGHTS RESERVED.</span><span>BOLE · ADDIS ABABA · ETHIOPIA</span></div>
+        <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-3 pt-5 text-[9px] tracking-[.08em] text-white/40 sm:flex-row"><span>© {new Date().getFullYear()} EYOMER HOTEL. ALL RIGHTS RESERVED.</span><span>BOLE · ADDIS ABABA · ETHIOPIA</span></div>
       </footer>
     </main>
   )
