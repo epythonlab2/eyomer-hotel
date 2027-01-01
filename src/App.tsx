@@ -34,7 +34,7 @@ function App() {
     <main className="bg-[var(--color-alabaster)] text-[var(--color-ink)]">
       <GoogleRatingStrip profile={googleProfile} />
       <SiteHeader onReserve={() => openReservation()} />
-      <section id="home" className="relative flex min-h-[760px] items-end overflow-hidden bg-[var(--color-obsidian)] pb-24 pt-40 text-white sm:min-h-[880px]">
+      <section id="home" className="relative flex min-h-[600px] items-end overflow-hidden bg-[var(--color-obsidian)] pb-20 pt-32 text-white sm:min-h-[680px]">
         <img src={photos.hero} alt="A serene hotel pool surrounded by greenery" fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
         <div className="hero-overlay absolute inset-0" />
         <div className="relative mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-20">
