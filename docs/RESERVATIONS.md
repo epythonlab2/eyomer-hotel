@@ -12,24 +12,30 @@ The public website collects:
 - Airport transfer enquiry
 - Additional guest notes
 
-The form validates required fields, prevents past check-in dates in the browser, and rejects a check-out date that is not later than check-in.
+The form validates required fields and date order in the browser. When `VITE_API_BASE_URL` is configured, it submits the request to the FastAPI service. Without an API URL, it prepares a structured email to the hotel's reservations address as a temporary fallback.
 
-## Current submission behaviour
+## Current API behaviour
 
-The current frontend prepares a structured email to `reservation@eyomerhotel.com` and opens the guest's default email application. The guest must send that email. The UI explicitly states that this is a request, not a confirmed reservation, and does not request payment.
+The FastAPI service validates request data on the server and stores accepted requests with a unique reference and `pending` status. A successful response means the request was received, not that a room is reserved or confirmed.
 
-This is an interim contact flow, not a complete reservation system. It does not persist requests, check live room availability, generate reservation references, send notifications automatically, or provide a staff review screen.
+Run the API locally from the repository root:
 
-## Required next implementation
+```bash
+python -m venv .venv
+# Windows: .venv\\Scripts\\activate
+# Linux/macOS: source .venv/bin/activate
+pip install -r backend/requirements.txt
+uvicorn app.main:app --reload --app-dir backend
+```
 
-The complete reservation workflow still needs a backend and staff interface:
+Set `VITE_API_BASE_URL=http://localhost:8000` in the frontend environment to use the API. Configure `DATABASE_URL` and `CORS_ORIGINS` for the target environment.
 
-1. Persist reservation requests and generate unique references.
-2. Validate dates and guest counts on the server.
-3. Check room inventory and prevent overlapping confirmed bookings using database-safe transaction rules.
-4. Support pending, confirmed, declined and cancelled states with an audit trail.
-5. Provide a staff review queue and confirmation workflow, protected by the role-based access control delivered in the administration phase.
-6. Notify guests and staff of request and status changes.
-7. Keep payment out of the reservation flow.
+## Remaining reservation work
 
-No reservation should be presented as confirmed until an authorized hotel staff member confirms it.
+- Add versioned Alembic migrations and production database lifecycle management.
+- Add room inventory configuration and database-safe overlapping confirmed-stay protection.
+- Provide a staff review queue and status transitions, protected by the role-based access control delivered in the administration phase.
+- Add an audit trail and notifications to guests and staff.
+- Add API integration tests, rate limiting, spam controls and operational monitoring.
+
+No reservation should be presented as confirmed until an authorized hotel staff member confirms it. No payment is requested or collected.
