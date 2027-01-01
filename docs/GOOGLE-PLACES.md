@@ -21,10 +21,10 @@ The backend reads the Google Places API (New) using a server-side key. Set the k
 GOOGLE_PLACES_API_KEY=your_google_places_api_key
 ```
 
-Enable Places API (New) and billing in the Google Cloud project, then restrict the key to the Places API and the backend's deployment environment. The API requests only the public profile fields required for the website and caches successful results for 15 minutes.
+Enable Places API (New) and billing in the Google Cloud project, then restrict the key to the Places API and the backend's deployment environment. The API requests only the public profile fields required for the website and caches successful results for 60 seconds. The website refreshes this endpoint automatically every 60 seconds while it is open.
 
 Endpoint: `GET /api/public/google-business`.
 
-Without a key or if Google is temporarily unavailable, the endpoint returns the verified listing snapshot collected on 1 January 2027 (3.7 rating, 78 reviews). The response marks this as `is_live: false`; the UI labels it as a snapshot rather than presenting it as a live feed.
+Without a key or if Google is temporarily unavailable, the endpoint returns the verified listing snapshot collected on 1 January 2027 (3.7 rating, 78 reviews). The response marks this as `is_live: false`; the UI does not label the snapshot as live. Google Places does not provide push updates, so the 60-second refresh is near-live polling, subject to Google's API availability and quota.
 
 Google may change ratings and review counts. The Places API is the source of truth once configured. Keep the map/review link available so visitors can always open the full listing.
