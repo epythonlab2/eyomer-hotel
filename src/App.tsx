@@ -2,6 +2,7 @@ import { useState } from 'react'
 import ReservationForm from './ReservationForm'
 import SiteHeader from './components/SiteHeader'
 import RoomCard from './components/RoomCard'
+import RatingSummary from './components/RatingSummary'
 import { ArrowDown, ArrowRight, ArrowUpRight, Clock3, MapPin, Phone, Plane, Sparkles, Waves } from 'lucide-react'
 
 const photos = {
@@ -136,6 +137,8 @@ function App() {
           <p className="eyebrow mt-8 text-[var(--color-forest)]">Serving with excellence</p>
         </div>
       </section>
+
+      <RatingSummary />
 
       <section id="contact" className="section-pad bg-[var(--color-ivory)]">
         <div className="grid gap-14 lg:grid-cols-[1fr_.8fr]">
