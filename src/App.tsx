@@ -51,7 +51,7 @@ function App() {
       </section>
 
       <section id="story" className="section-pad grid gap-14 lg:grid-cols-[1fr_1fr] lg:items-center">
-        <div className="relative pb-10 pr-10"><img src={photos.story} alt="Warm and welcoming hotel suite" loading="lazy" decoding="async" className="h-[470px] w-full object-cover sm:h-[560px]" /><div className="absolute -bottom-1 right-0 w-[48%] border-[10px] border-[var(--color-alabaster)]"><img src={photos.dining} alt="Restaurant dining" loading="lazy" decoding="async" className="h-40 w-full object-cover sm:h-52" /></div><span className="editorial-font absolute -left-3 top-7 text-7xl text-[var(--color-gold)]">E.</span></div>
+        <div className="relative pb-10 pr-10"><img src={photos.story} alt="Warm and welcoming hotel suite" loading="lazy" decoding="async" className="h-[470px] w-full object-cover sm:h-[560px]" /><div className="absolute -bottom-1 right-0 w-[48%] border-[10px] border-[var(--color-alabaster)]"><img src={photos.dining} alt="Restaurant dining" loading="lazy" decoding="async" className="h-40 w-full object-cover sm:h-52" /></div></div>
         <div className="max-w-xl"><p className="eyebrow mb-5 text-[var(--color-gold-dark)]">Our story</p><h2 className="editorial-font text-5xl leading-[1.05] sm:text-6xl">Crafted for calm,<br /><em className="font-normal text-[var(--color-gold-dark)]">rooted in Addis warmth.</em></h2><p className="mt-7 text-sm leading-8 text-[var(--color-muted)]">Established in 2019, Eyomer Hotel welcomes business and leisure travellers to Bole, Addis Ababa. Accommodation options include Standard, Deluxe, Semi-Deluxe and Junior Suite rooms, complemented by a rooftop swimming pool on the fifth floor, a stylish lounge and a full-service spa.</p></div>
       </section>
 
