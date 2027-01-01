@@ -130,7 +130,7 @@ export default function ReservationForm({ selectedRoom, onClose }: ReservationFo
       `Airport transfer requested: ${fields.airportTransfer ? 'Yes' : 'No'}`, '',
       `Special requests: ${fields.message || 'None'}`, '',
       'Please confirm availability and the current rate. I understand this is a request, not a confirmed reservation.',
-    ].join('\\n')
+    ].join('\n')
     const params = new URLSearchParams({ subject: `Room reservation request - ${fields.name} - ${fields.checkIn}`, body })
     window.location.href = `mailto:reservation@eyomerhotel.com?${params.toString()}`
     setPrepared(true)
