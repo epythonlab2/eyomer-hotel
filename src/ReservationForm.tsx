@@ -39,7 +39,7 @@ export default function ReservationForm({ selectedRoom, onClose }: ReservationFo
   const [prepared, setPrepared] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [successMessage, setSuccessMessage] = useState('')
-  const dialogRef = useRef<HTMLSectionElement>(null)
+  const dialogRef = useRef<HTMLElement>(null)
   const today = localDateValue()
 
   useEffect(() => {
