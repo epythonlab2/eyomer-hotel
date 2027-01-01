@@ -5,6 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 
 from .database import get_db
+from .google_business import get_google_business_profile
 from .models import Reservation, ReservationEvent
 from .schemas import ReservationCreate, ReservationCreated
 
@@ -25,6 +26,12 @@ app.add_middleware(
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"],
 )
+
+
+@app.get("/api/public/google-business")
+def google_business_profile():
+    """Return the public Google Business Profile summary without exposing API credentials."""
+    return get_google_business_profile()
 
 
 @app.get("/api/health")
