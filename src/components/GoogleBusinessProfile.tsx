@@ -30,12 +30,33 @@ export function useGoogleBusinessProfile() {
   useEffect(() => {
     const configuredBase = import.meta.env.VITE_API_BASE_URL ?? ''
     const apiBase = configuredBase.endsWith('/') ? configuredBase.slice(0, -1) : configuredBase
-    const controller = new AbortController()
-    fetch(`${apiBase}/api/public/google-business`, { signal: controller.signal })
-      .then((response) => { if (!response.ok) throw new Error('Google profile unavailable'); return response.json() as Promise<GoogleBusinessProfileData> })
-      .then((data) => setProfile(data))
-      .catch((error: unknown) => { if (error instanceof DOMException && error.name === 'AbortError') return })
-    return () => controller.abort()
+    let active = true
+    let controller: AbortController | null = null
+
+    const refreshProfile = async () => {
+      controller?.abort()
+      controller = new AbortController()
+      try {
+        const response = await fetch(`${apiBase}/api/public/google-business`, {
+          signal: controller.signal,
+          cache: 'no-store',
+        })
+        if (!response.ok) throw new Error('Google profile unavailable')
+        const data = await response.json() as GoogleBusinessProfileData
+        if (active) setProfile(data)
+      } catch (error: unknown) {
+        if (error instanceof DOMException && error.name === 'AbortError') return
+        // Keep the last known profile visible during temporary network/API failures.
+      }
+    }
+
+    void refreshProfile()
+    const refreshTimer = window.setInterval(() => { void refreshProfile() }, 60_000)
+    return () => {
+      active = false
+      window.clearInterval(refreshTimer)
+      controller?.abort()
+    }
   }, [])
   return profile
 }
@@ -54,6 +75,7 @@ export function GoogleRatingStrip({ profile }: { profile: GoogleBusinessProfileD
       <span className="hidden items-center gap-2 text-[9px] font-medium tracking-[.2em] text-white/45 sm:inline-flex"><MapPin size={11} className="text-[var(--color-gold-light)]"/> BOLE · ADDIS ABABA · ETHIOPIA</span>
       <div className="flex flex-1 flex-wrap items-center justify-center gap-x-3 gap-y-1 sm:flex-none sm:justify-end">
         <RatingValue profile={profile} compact />
+        {profile.is_live && <span className="inline-flex items-center gap-1 text-[8px] font-semibold tracking-[.12em] text-emerald-300"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> LIVE</span>}
         <a href={profile.maps_url} target="_blank" rel="noreferrer" className="ml-1 inline-flex items-center gap-1 border-l border-white/15 pl-3 text-[9px] font-semibold tracking-[.12em] text-[var(--color-gold-light)] transition hover:text-white">VIEW ON GOOGLE <ArrowUpRight size={11}/></a>
       </div>
     </div>
@@ -73,7 +95,7 @@ export function GoogleReviewsSection({ profile }: { profile: GoogleBusinessProfi
         <a href={`tel:${profile.phone.replaceAll(' ', '')}`} className="mt-2 inline-block text-xs text-white/65 hover:text-[var(--color-gold-light)]">{profile.phone}</a>
       </div>
       <div className="min-h-[320px] overflow-hidden border border-[var(--color-gold)]/25 bg-[var(--color-obsidian)] shadow-2xl shadow-black/20 sm:min-h-[430px]">
-        <iframe title="Eyomer Hotel location on Google Maps" src="https://www.google.com/maps?output=embed&q=place_id:ChIJsQlf11aFSxYRY7hiaXT0FL8" loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-[320px] w-full border-0 sm:h-[430px]" allowFullScreen />
+        <iframe title="Eyomer Hotel location on Google Maps" src="https://www.google.com/maps?output=embed&q=place_id:ChIJsQlf11aFSxYRY7hiaXT0FL8&z=17" loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-[320px] w-full border-0 sm:h-[430px]" allowFullScreen />
       </div>
     </div>
   </section>
