@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 
 type SiteHeaderProps = { onReserve: () => void }
-const links = [['Story','#story'],['Suites','#rooms'],['Dining','#dining'],['Experiences','#experiences'],['Guest services','#services']]
+const links = [['Story','#story'],['Suites','#rooms'],['Dining','#dining'],['Experiences','#experiences'],['Reviews','#google-reviews'],['Guest services','#services']]
 
 export default function SiteHeader({ onReserve }: SiteHeaderProps) {
   const [menuOpen,setMenuOpen] = useState(false)
