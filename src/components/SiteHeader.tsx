@@ -25,7 +25,7 @@ export default function SiteHeader({ onReserve }: SiteHeaderProps) {
 
         <div className="flex items-center gap-3">
           <button type="button" onClick={reserve} className="hidden min-h-11 items-center gap-2 border border-[var(--color-gold)] px-5 text-[10px] font-semibold tracking-[.13em] text-[var(--color-gold-light)] transition-colors hover:bg-[var(--color-gold)] hover:text-[var(--color-obsidian)] sm:inline-flex">
-            RESERVE YOUR STAY <ArrowUpRight size={14} />
+            RESERVE ROOM <ArrowUpRight size={14} />
           </button>
           <button type="button" onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="mobile-navigation" className="flex h-11 w-11 items-center justify-center border border-white/25 text-white transition-colors hover:border-[var(--color-gold)] hover:text-[var(--color-gold-light)]">
             {menuOpen ? <X size={19} /> : <Menu size={19} />}
@@ -52,7 +52,7 @@ export default function SiteHeader({ onReserve }: SiteHeaderProps) {
           ))}
         </div>
         <button type="button" onClick={reserve} tabIndex={menuOpen ? 0 : -1} className="mt-7 flex min-h-12 w-full items-center justify-between border border-[var(--color-gold)] bg-[var(--color-gold)] px-5 py-4 text-left text-[10px] font-semibold tracking-[.13em] text-[var(--color-obsidian)] transition-colors hover:bg-[var(--color-gold-light)]">
-          RESERVE YOUR STAY <ArrowUpRight size={15} />
+          RESERVE ROOM <ArrowUpRight size={15} />
         </button>
         <p className="mt-5 text-center text-[9px] tracking-[.16em] text-white/40">BOLE · ADDIS ABABA · ETHIOPIA</p>
       </nav>
