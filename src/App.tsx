@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import ReservationForm from './ReservationForm'
 import SiteHeader from './components/SiteHeader'
 import RoomCard from './components/RoomCard'
-import { ArrowDown, ArrowRight, ArrowUpRight, CalendarDays, Search } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, Search } from 'lucide-react'
 import { GoogleRatingStrip, GoogleReviewsSection, useGoogleBusinessProfile } from './components/GoogleBusinessProfile'
 
 const photos = {
