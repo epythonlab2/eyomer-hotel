@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react'
 
-type SiteHeaderProps = { onReserve: () => void }
+type SiteHeaderProps = { onReserve: () => void; theme: 'light' | 'dark'; onToggleTheme: () => void }
 const links = [['Home','#home'],['Our story','#story'],['Rooms & suites','#rooms'],['Dining','#dining'],['Experiences','#experiences'],['Guest reviews','#google-reviews'],['Contact','#contact']]
 
-export default function SiteHeader({ onReserve }: SiteHeaderProps) {
+export default function SiteHeader({ onReserve, theme, onToggleTheme }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false)
 
   function reserve() {
@@ -24,6 +24,9 @@ export default function SiteHeader({ onReserve }: SiteHeaderProps) {
         </a>
 
         <div className="flex items-center gap-3">
+          <button type="button" onClick={onToggleTheme} aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'} title={theme === 'light' ? 'Dark theme' : 'Light theme'} className="flex h-11 w-11 items-center justify-center border border-white/25 text-[var(--color-gold-light)] transition-colors hover:border-[var(--color-gold)] hover:bg-white/5">
+            {theme === 'light' ? <Moon size={17} /> : <Sun size={17} />}
+          </button>
           <button type="button" onClick={reserve} className="hidden min-h-11 items-center gap-2 border border-[var(--color-gold)] px-5 text-[10px] font-semibold tracking-[.13em] text-[var(--color-gold-light)] transition-colors hover:bg-[var(--color-gold)] hover:text-[var(--color-obsidian)] sm:inline-flex">
             RESERVE ROOM <ArrowUpRight size={14} />
           </button>
@@ -51,6 +54,9 @@ export default function SiteHeader({ onReserve }: SiteHeaderProps) {
             </a>
           ))}
         </div>
+        <button type="button" onClick={onToggleTheme} tabIndex={menuOpen ? 0 : -1} aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'} className="mb-3 flex min-h-11 w-full items-center justify-between border border-white/15 px-4 text-[10px] font-semibold tracking-[.13em] text-white/75 transition-colors hover:border-[var(--color-gold)] hover:text-[var(--color-gold-light)]">
+          {theme === 'light' ? 'DARK APPEARANCE' : 'LIGHT APPEARANCE'} {theme === 'light' ? <Moon size={15} /> : <Sun size={15} />}
+        </button>
         <button type="button" onClick={reserve} tabIndex={menuOpen ? 0 : -1} className="mt-7 flex min-h-12 w-full items-center justify-between border border-[var(--color-gold)] bg-[var(--color-gold)] px-5 py-4 text-left text-[10px] font-semibold tracking-[.13em] text-[var(--color-obsidian)] transition-colors hover:bg-[var(--color-gold-light)]">
           RESERVE ROOM <ArrowUpRight size={15} />
         </button>
