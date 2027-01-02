@@ -33,13 +33,18 @@ export default function SiteHeader({ onReserve }: SiteHeaderProps) {
         </div>
       </div>
 
-      <button type="button" aria-label="Close navigation" tabIndex={menuOpen ? 0 : -1} onClick={() => setMenuOpen(false)} className={`fixed inset-x-0 bottom-0 top-[78px] z-40 bg-black/50 transition-opacity duration-200 ${menuOpen ? 'visible opacity-100' : 'invisible pointer-events-none opacity-0'}`} />
-      <nav id="mobile-navigation" aria-label="Main navigation" aria-hidden={!menuOpen} className={`fixed right-0 top-[78px] z-50 flex h-[calc(100dvh-78px)] w-[min(88vw,390px)] flex-col border-l border-white/10 bg-[#17130f] px-7 pb-7 pt-8 sm:px-9 ${menuOpen ? 'right-0' : 'pointer-events-none -right-[min(88vw,390px)]'} transition-[right] duration-200 ease-out`}>
-        <div className="mb-5 border-b border-white/15 pb-5">
-          <p className="text-[10px] font-medium tracking-[.2em] text-[var(--color-gold-light)]">EYOMER HOTEL</p>
-          <p className="editorial-font mt-2 text-3xl text-white">Navigation</p>
+      <button type="button" aria-label="Close navigation" tabIndex={menuOpen ? 0 : -1} onClick={() => setMenuOpen(false)} className={`fixed inset-0 z-40 bg-black/50 transition-opacity duration-200 ${menuOpen ? 'visible opacity-100' : 'invisible pointer-events-none opacity-0'}`} />
+      <nav id="mobile-navigation" aria-label="Main navigation" aria-hidden={!menuOpen} className={`fixed right-0 top-0 z-[60] flex h-screen h-[100dvh] w-[min(88vw,430px)] flex-col border-l border-white/10 bg-[#17130f] px-7 pb-7 pt-7 sm:px-9 ${menuOpen ? 'translate-x-0' : 'pointer-events-none translate-x-full'} transition-transform duration-200 ease-out`}>
+        <div className="mb-5 flex items-start justify-between border-b border-white/15 pb-5">
+          <div>
+            <p className="text-[10px] font-medium tracking-[.2em] text-[var(--color-gold-light)]">EYOMER HOTEL</p>
+            <p className="editorial-font mt-2 text-3xl text-white">Navigation</p>
+          </div>
+          <button type="button" onClick={() => setMenuOpen(false)} aria-label="Close navigation" tabIndex={menuOpen ? 0 : -1} className="flex h-11 w-11 shrink-0 items-center justify-center border border-white/25 text-white transition-colors hover:border-[var(--color-gold)] hover:text-[var(--color-gold-light)]">
+            <X size={20} />
+          </button>
         </div>
-        <div className="flex-1">
+        <div className="flex-1 overflow-y-auto">
           {links.map(([label, href]) => (
             <a key={label} href={href} onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1} className="flex items-center justify-between border-b border-white/10 py-4 text-[15px] text-white/85 transition-colors hover:text-[var(--color-gold-light)]">
               {label}<ArrowUpRight size={15} className="text-white/35" />
