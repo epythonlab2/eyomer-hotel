@@ -1,8 +1,8 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import ReservationForm from './ReservationForm'
 import SiteHeader from './components/SiteHeader'
 import RoomCard from './components/RoomCard'
-import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, CalendarDays, Search } from 'lucide-react'
 import { GoogleRatingStrip, GoogleReviewsSection, useGoogleBusinessProfile } from './components/GoogleBusinessProfile'
 
 const photos = {
@@ -13,11 +13,11 @@ const photos = {
   wellness: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1100&q=78',
 }
 const rooms = [
-  { name: 'Standard Room', detail: 'A welcoming retreat with considered essentials and everything you need to settle in.', image: photos.story },
-  { name: 'Standard Double', detail: 'A little more room to settle in together, with comfort at every turn.', image: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=76' },
-  { name: 'Deluxe Room', detail: 'Thoughtful details and generous space to unwind after a day in the city.', image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=76' },
-  { name: 'Junior Suite', detail: 'Room to relax, work and make yourself at home in Bole.', image: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=76' },
-  { name: 'Twin Bed Room', detail: 'A comfortable stay for friends, colleagues and travelling companions.', image: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=76' },
+  { name: 'Standard Room', category: 'Standard', detail: 'A welcoming retreat with considered essentials and everything you need to settle in.', image: photos.story },
+  { name: 'Standard Double', category: 'Standard', detail: 'A little more room to settle in together, with comfort at every turn.', image: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=76' },
+  { name: 'Deluxe Room', category: 'Deluxe', detail: 'Thoughtful details and generous space to unwind after a day in the city.', image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=76' },
+  { name: 'Junior Suite', category: 'Suite', detail: 'Room to relax, work and make yourself at home in Bole.', image: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=76' },
+  { name: 'Twin Bed Room', category: 'Standard', detail: 'A comfortable stay for friends, colleagues and travelling companions.', image: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=76' },
 ]
 const experiences = [
   { no: '01', title: 'Rooftop & pool', text: 'Take in the city from our rooftop swimming pool and panoramic lounge.', image: photos.pool, tag: 'A view above the city' },
@@ -28,7 +28,18 @@ function App() {
   const googleProfile = useGoogleBusinessProfile()
   const [reservationOpen, setReservationOpen] = useState(false)
   const [selectedRoom, setSelectedRoom] = useState<string | undefined>()
+  const [roomCategory, setRoomCategory] = useState('All rooms')
+  const [checkIn, setCheckIn] = useState('')
+  const [checkOut, setCheckOut] = useState('')
+  const [guests, setGuests] = useState('1')
+  const today = new Date().toLocaleDateString('en-CA')
+  const filteredRooms = useMemo(() => roomCategory === 'All rooms' ? rooms : rooms.filter((room) => room.category === roomCategory), [roomCategory])
   const openReservation = (roomName?: string) => { setSelectedRoom(roomName); setReservationOpen(true) }
+  const searchStay = () => {
+    if (!checkIn || !checkOut || checkOut <= checkIn) return
+    setSelectedRoom(undefined)
+    setReservationOpen(true)
+  }
 
   return (
     <main className="bg-[var(--color-alabaster)] text-[var(--color-ink)]">
@@ -50,6 +61,24 @@ function App() {
         <div className="absolute bottom-10 right-8 hidden -rotate-90 text-[9px] tracking-[.3em] text-white/50 xl:block">SCROLL TO EXPLORE</div>
       </section>
 
+      <section aria-label="Search your stay" className="relative z-10 mx-auto -mt-1 w-full max-w-[1440px] px-5 sm:px-10 lg:px-20">
+        <div className="grid gap-4 border border-[var(--color-gold)]/30 bg-[var(--color-obsidian)] p-5 text-white shadow-[0_22px_55px_rgba(18,16,14,.18)] sm:grid-cols-2 lg:grid-cols-[1fr_1fr_.8fr_auto] lg:items-end lg:gap-5 lg:px-7 lg:py-6">
+          <label className="booking-label">CHECK IN
+            <input aria-label="Check-in date" type="date" min={today} value={checkIn} onChange={(event) => setCheckIn(event.target.value)} />
+          </label>
+          <label className="booking-label">CHECK OUT
+            <input aria-label="Check-out date" type="date" min={checkIn || today} value={checkOut} onChange={(event) => setCheckOut(event.target.value)} />
+          </label>
+          <label className="booking-label">GUESTS
+            <select aria-label="Number of guests" value={guests} onChange={(event) => setGuests(event.target.value)}>
+              {['1','2','3','4','5','6'].map((count) => <option key={count} value={count}>{count} {count === '1' ? 'Guest' : 'Guests'}</option>)}
+            </select>
+          </label>
+          <button type="button" onClick={searchStay} disabled={!checkIn || !checkOut || checkOut <= checkIn} className="inline-flex min-h-[47px] items-center justify-center gap-3 bg-[var(--color-gold)] px-6 text-[10px] font-bold tracking-[.14em] text-[var(--color-obsidian)] transition hover:bg-[var(--color-gold-light)] disabled:cursor-not-allowed disabled:opacity-45"><Search size={15}/> CHECK AVAILABILITY</button>
+          <p className="text-[10px] leading-5 text-white/60 sm:col-span-2 lg:col-span-4">A stay enquiry only — our reservations team will confirm availability and rates. No online payment.</p>
+        </div>
+      </section>
+
       <section id="story" className="section-pad grid gap-14 lg:grid-cols-[1fr_1fr] lg:items-center">
         <div className="relative pb-10 pr-10"><img src={photos.story} alt="Warm and welcoming hotel suite" loading="lazy" decoding="async" className="h-[470px] w-full object-cover sm:h-[560px]" /><div className="absolute -bottom-1 right-0 w-[48%] border-[10px] border-[var(--color-alabaster)]"><img src={photos.dining} alt="Restaurant dining" loading="lazy" decoding="async" className="h-40 w-full object-cover sm:h-52" /></div></div>
         <div className="max-w-xl"><p className="eyebrow mb-5 text-[var(--color-gold-dark)]">Our story</p><h2 className="editorial-font text-5xl leading-[1.05] sm:text-6xl">Crafted for calm,<br /><em className="font-normal text-[var(--color-gold-dark)]">rooted in Addis warmth.</em></h2><p className="mt-7 text-sm leading-8 text-[var(--color-muted)]">Established in 2019, Eyomer Hotel welcomes business and leisure travellers to Bole, Addis Ababa. Accommodation options include Standard, Deluxe, Semi-Deluxe and Junior Suite rooms, complemented by a rooftop swimming pool on the fifth floor, a stylish lounge and a full-service spa.</p></div>
@@ -58,7 +87,8 @@ function App() {
       <section id="rooms" className="section-pad bg-[var(--color-ivory)]">
         <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end"><div><p className="eyebrow mb-4 text-[var(--color-gold-dark)]">Accommodations</p><h2 className="editorial-font text-5xl sm:text-6xl">Rooms & <em className="font-normal text-[var(--color-gold-dark)]">signature suites.</em></h2></div><p className="max-w-md text-sm leading-7 text-[var(--color-muted)]">Find the space that feels right. Our team will share current rates and availability when responding to your enquiry.</p></div>
         
-        <div className="grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">{rooms.map((room,index) => <RoomCard key={room.name} room={room} index={index} featured={index===0} onReserve={openReservation}/>)}</div>
+        <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter rooms by category">{['All rooms','Standard','Deluxe','Suite'].map((category) => <button key={category} type="button" aria-pressed={roomCategory === category} onClick={() => setRoomCategory(category)} className={roomCategory === category ? 'filter-active' : 'filter-button'}>{category}</button>)}</div>
+        <div className="grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">{filteredRooms.map((room,index) => <RoomCard key={room.name} room={room} index={index} featured={roomCategory === 'All rooms' && index===0} onReserve={openReservation}/>)}</div>
         <p className="mt-7 max-w-3xl text-xs leading-6 text-[var(--color-muted)]">Rates are not displayed as fixed prices. Final pricing, availability and inclusions are provided by Eyomer Hotel reservations.</p>
       </section>
 
@@ -74,7 +104,7 @@ function App() {
 
       <GoogleReviewsSection profile={googleProfile} />
 
-      {reservationOpen&&<ReservationForm selectedRoom={selectedRoom} onClose={()=>setReservationOpen(false)}/>}
+      {reservationOpen&&<ReservationForm selectedRoom={selectedRoom} initialCheckIn={checkIn} initialCheckOut={checkOut} initialAdults={guests} onClose={()=>setReservationOpen(false)}/> }
       <footer id="contact" className="bg-[var(--color-obsidian)] px-6 py-14 text-white md:px-12 lg:px-20"><div className="mx-auto grid max-w-[1440px] gap-12 border-b border-white/10 pb-12 md:grid-cols-[1.2fr_.8fr_1fr]"><div><a href="#home" className="editorial-font text-4xl tracking-[.18em]">EYOMER</a><p className="mt-2 text-[10px] font-semibold tracking-[.22em] text-[var(--color-gold-light)]">BOLE · ADDIS ABABA</p><p className="mt-6 max-w-xs text-xs leading-7 text-white/75">Contemporary boutique hospitality in Bole, Addis Ababa. Reservations are confirmed directly by our team, with no online payment.</p></div><div><p className="eyebrow mb-6 text-[var(--color-gold-light)]">Explore</p><div className="grid gap-3 text-xs text-white/80"><a href="#story">Our story</a><a href="#rooms">Rooms & suites</a><a href="#dining">Dining</a><a href="#experiences">Experiences</a></div></div><div><p className="eyebrow mb-6 text-[var(--color-gold-light)]">Reservations & location</p><p className="text-xs leading-7 text-white/80">{googleProfile.address}<br/><a href={`tel:${googleProfile.phone.replaceAll(' ', '')}`} className="hover:text-[var(--color-gold-light)]">{googleProfile.phone}</a><br/><a href="mailto:reservation@eyomerhotel.com" className="hover:text-[var(--color-gold-light)]">reservation@eyomerhotel.com</a></p><a href={googleProfile.maps_url} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 text-[11px] font-semibold tracking-[.1em] text-[var(--color-gold-light)]">FIND THE HOTEL <ArrowUpRight size={13}/></a></div></div><div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-3 pt-6 text-[9px] tracking-[.1em] text-white/65 sm:flex-row"><span>© {new Date().getFullYear()} EYOMER HOTEL. ALL RIGHTS RESERVED.</span></div></footer>
     </main>
   )
