@@ -139,13 +139,13 @@ export default function ReservationForm({ selectedRoom, initialCheckIn, initialC
     setPrepared(true)
   }
 
-  const fieldClass = 'mt-2.5 w-full rounded-sm border-0 bg-[#f1eee8] px-4 py-3.5 text-[14px] font-normal text-[var(--color-ink)] outline-none transition-colors placeholder:text-[#9a9185] hover:bg-[#ece7de] focus:bg-[#ece7de] focus:ring-1 focus:ring-inset focus:ring-[var(--color-gold-dark)]'
-  const labelClass = 'block text-[11px] font-semibold uppercase tracking-[.11em] leading-5 text-[#62594e]'
+  const fieldClass = 'mt-2.5 w-full rounded-sm border-0 bg-[var(--color-stone)] px-4 py-3.5 text-[14px] font-normal text-[var(--color-ink)] outline-none transition-colors placeholder:text-[var(--color-muted)] hover:bg-[#e8e6e3] focus:bg-[#e8e6e3] focus:ring-1 focus:ring-inset focus:ring-[var(--color-gold-dark)]'
+  const labelClass = 'block text-[11px] font-semibold uppercase tracking-[.11em] leading-5 text-[var(--color-muted)]'
   const requiredMark = <span aria-hidden="true" className="ml-1 text-[var(--color-gold-dark)]">*</span>
 
   return (
     <div
-      className="fixed inset-0 z-[120] flex items-end justify-center bg-[#100e0b]/80 p-0 sm:items-center sm:p-5"
+      className="fixed inset-0 z-[120] flex items-end justify-center bg-[#323031]/80 p-0 sm:items-center sm:p-5"
       onMouseDown={(event) => { if (event.target === event.currentTarget) onClose() }}
     >
       <section
@@ -157,7 +157,7 @@ export default function ReservationForm({ selectedRoom, initialCheckIn, initialC
         tabIndex={-1}
         className="flex max-h-[96dvh] w-full max-w-5xl flex-col overflow-hidden rounded-t-xl bg-[var(--color-alabaster)] shadow-2xl outline-none sm:max-h-[92vh] sm:rounded-xl"
       >
-        <div className="relative flex shrink-0 items-start justify-between gap-6 bg-[var(--color-obsidian)] px-6 py-7 text-[#f7f3ec] sm:px-10 sm:py-9">
+        <div className="relative flex shrink-0 items-start justify-between gap-6 bg-[var(--color-obsidian)] px-6 py-7 text-[#fffdfa] sm:px-10 sm:py-9">
           <div className="max-w-2xl">
             <p className="eyebrow text-[var(--color-gold-light)]">EYOMER HOTEL · ROOM ENQUIRY</p>
             <h2 id="reservation-title" className="editorial-font mt-2 text-[2.65rem] leading-[.98] sm:text-6xl">Request a room.</h2>
@@ -172,7 +172,7 @@ export default function ReservationForm({ selectedRoom, initialCheckIn, initialC
         </div>
 
         <div className="grid min-h-0 flex-1 overflow-y-auto md:grid-cols-[250px_minmax(0,1fr)]">
-          <aside className="hidden flex-col justify-between bg-[#211c17] p-7 text-[#f7f3ec] md:flex">
+          <aside className="hidden flex-col justify-between bg-[var(--color-charcoal)] p-7 text-[#fffdfa] md:flex">
             <div>
               <p className="text-[9px] font-semibold tracking-[.2em] text-[var(--color-gold-light)]">YOUR ENQUIRY</p>
               <div className="mt-7 border-b border-white/10 pb-6">
@@ -260,7 +260,7 @@ export default function ReservationForm({ selectedRoom, initialCheckIn, initialC
               <p className="eyebrow text-[var(--color-gold-dark)]">03 / PREFERENCES</p>
               <h3 id="preferences-title" className="editorial-font mt-1 text-[2rem] leading-tight text-[var(--color-ink)]">A few finishing details</h3>
               <div className="mt-5 grid gap-5">
-                <label className="flex cursor-pointer items-start gap-3 rounded-sm bg-[#f1eee8] p-4 text-[13px] leading-6 text-[var(--color-ink)] transition-colors hover:bg-[#ece7de]">
+                <label className="flex cursor-pointer items-start gap-3 rounded-sm bg-[var(--color-stone)] p-4 text-[13px] leading-6 text-[var(--color-ink)] transition-colors hover:bg-[#ece7de]">
                   <input type="checkbox" checked={fields.airportTransfer} onChange={(e) => update('airportTransfer', e.target.checked)} className="mt-1 h-4 w-4 accent-[var(--color-gold-dark)]" />
                   <span><span className="block text-[11px] font-semibold uppercase tracking-[.1em]">Airport transfer</span><span className="text-xs text-[var(--color-muted)]">Please contact me about transfer arrangements.</span></span>
                 </label>
@@ -272,7 +272,7 @@ export default function ReservationForm({ selectedRoom, initialCheckIn, initialC
 
             {error && <p role="alert" className="mb-4 rounded-sm bg-red-50 px-4 py-3 text-xs leading-5 text-red-800">{error}</p>}
             {prepared && <p role="status" className="mb-4 flex items-center gap-2 text-xs text-[var(--color-gold-dark)]"><CheckCircle2 size={16} /> Your email application should open with the request. Send it to contact the hotel.</p>}
-            {successMessage && <p role="status" className="mb-4 flex items-start gap-2 rounded-sm bg-[#f1eee8] px-4 py-3 text-xs leading-6 text-[var(--color-gold-dark)]"><CheckCircle2 className="mt-1 shrink-0" size={16} /> {successMessage}</p>}
+            {successMessage && <p role="status" className="mb-4 flex items-start gap-2 rounded-sm bg-[var(--color-stone)] px-4 py-3 text-xs leading-6 text-[var(--color-gold-dark)]"><CheckCircle2 className="mt-1 shrink-0" size={16} /> {successMessage}</p>}
 
             <div className="flex flex-col gap-4 border-t border-[var(--color-line)] pt-5 sm:flex-row sm:items-center sm:justify-between">
               <p className="flex max-w-sm items-start gap-2 text-[11px] leading-5 text-[var(--color-muted)]">
