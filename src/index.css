@@ -8,42 +8,42 @@
   font-size: 16px;
   line-height: 1.6;
   text-rendering: optimizeLegibility;
-  /* Royal Business Group identity: royal plum, gold and warm white. */
-  --color-obsidian: #241022;
-  --color-charcoal: #351632;
-  --color-espresso: #43203f;
-  --color-alabaster: #f8f5f0;
-  --color-ivory: #fffdfa;
-  --color-stone: #e8dfE7;
-  --color-gold: #c49a3a;
-  --color-gold-light: #e4c46f;
-  --color-gold-dark: #76531d;
-  --color-ink: #29222a;
-  --color-muted: #655b65;
-  --color-line: #ddd3dc;
-  --color-forest: #4b2148;
-  --color-forest-dark: #241022;
+  /* Eyomer Hotel identity from the supplied letterhead: metallic gold, charcoal and white. */
+  --color-obsidian: #323031;
+  --color-charcoal: #403d3e;
+  --color-espresso: #504b4b;
+  --color-alabaster: #fefefe;
+  --color-ivory: #ffffff;
+  --color-stone: #f0f0f0;
+  --color-gold: #c18a32;
+  --color-gold-light: #f1d48e;
+  --color-gold-dark: #80551e;
+  --color-ink: #323031;
+  --color-muted: #686363;
+  --color-line: #dedbd8;
+  --color-forest: #c18a32;
+  --color-forest-dark: #323031;
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  color: #f7f1f7;
-  background: #1b101b;
-  --color-obsidian: #180d19;
-  --color-charcoal: #241324;
-  --color-espresso: #321a31;
-  --color-alabaster: #1b101b;
-  --color-ivory: #27172a;
-  --color-stone: #49354a;
-  --color-gold: #d4ad4f;
-  --color-gold-light: #ebce7c;
-  --color-gold-dark: #e4c46f;
-  --color-ink: #f7f1f7;
-  --color-muted: #c4b7c5;
-  --color-line: #49364a;
-  --color-forest: #d4ad4f;
-  --color-forest-dark: #180d19;
+  color: #f8f7f5;
+  background: #242222;
+  --color-obsidian: #242222;
+  --color-charcoal: #302d2d;
+  --color-espresso: #403b3b;
+  --color-alabaster: #242222;
+  --color-ivory: #302d2d;
+  --color-stone: #494444;
+  --color-gold: #d8aa55;
+  --color-gold-light: #f1d48e;
+  --color-gold-dark: #f1d48e;
+  --color-ink: #f8f7f5;
+  --color-muted: #c9c4c0;
+  --color-line: #494444;
+  --color-forest: #d8aa55;
+  --color-forest-dark: #242222;
 }
 
 * { box-sizing: border-box; }
@@ -53,17 +53,17 @@ button, a { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
 a { text-underline-offset: .22em; }
 :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 4px; }
-::selection { color: #12100e; background: #d8b878; }
+::selection { color: #323031; background: #f1d48e; }
 .editorial-font, .display-font { font-family: 'Cormorant Garamond', Georgia, serif; }
 .eyebrow { letter-spacing: .16em; text-transform: uppercase; font-size: .7rem; line-height: 1.5; font-weight: 700; }
 .section-pad { padding: clamp(4.5rem, 7vw, 7rem) max(7.5vw, calc((100vw - 1360px) / 2)); }
-.hero-overlay { background: linear-gradient(180deg, rgba(18,16,14,.34) 0%, rgba(18,16,14,.16) 35%, rgba(18,16,14,.9) 100%); }
+.hero-overlay { background: linear-gradient(180deg, rgba(50,48,49,.28) 0%, rgba(50,48,49,.12) 35%, rgba(50,48,49,.88) 100%); }
 .gold-button { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; background: var(--color-gold); padding: 1rem 1.55rem; color: var(--color-obsidian); font-size: 11px; font-weight: 700; letter-spacing: .1em; transition: background .2s ease, transform .2s ease; }
 .gold-button:hover { background: var(--color-gold-light); transform: translateY(-1px); }
 .booking-label { display: block; color: #f0d49d; font-size: 11px; font-weight: 700; letter-spacing: .13em; }
 .booking-label input, .booking-label select { display: block; width: 100%; margin-top: .6rem; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.07); padding: .85rem .8rem; color: white; font: inherit; font-size: 12px; letter-spacing: normal; outline: none; }
-.booking-label input:focus, .booking-label select:focus { border-color: var(--color-gold-light); box-shadow: 0 0 0 3px rgba(216,184,120,.15); }
-.booking-label select option { color: #1b1815; }
+.booking-label input:focus, .booking-label select:focus { border-color: var(--color-gold-light); box-shadow: 0 0 0 3px rgba(241,212,142,.18); }
+.booking-label select option { color: #323031; }
 .filter-button, .filter-active { border: 1px solid #b9ad9c; padding: .7rem 1rem; font-size: 12px; letter-spacing: .06em; transition: all .2s ease; }
 .filter-button { color: #716a61; background: transparent; }
 .filter-active { color: #fdfbf7; background: #26211d; border-color: #26211d; }
@@ -91,7 +91,7 @@ a { text-underline-offset: .22em; }
 :root[data-theme="dark"] .booking-label input,
 :root[data-theme="dark"] .booking-label select { color: #f8f4ed; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.2); }
 :root[data-theme="dark"] .booking-label select option { color: #f1ece4; background: #211c17; }
-:root[data-theme="dark"] .hero-overlay { background: linear-gradient(180deg, rgba(8,7,6,.42) 0%, rgba(8,7,6,.24) 35%, rgba(8,7,6,.94) 100%); }
+:root[data-theme="dark"] .hero-overlay { background: linear-gradient(180deg, rgba(30,28,28,.42) 0%, rgba(30,28,28,.24) 35%, rgba(30,28,28,.94) 100%); }
 :root[data-theme="dark"] .gold-button { color: #171411; }
 :root[data-theme="dark"] #rooms,
 :root[data-theme="dark"] #story,
