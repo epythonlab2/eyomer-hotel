@@ -13,24 +13,20 @@ export default function SiteHeader({ onReserve, theme, onToggleTheme }: SiteHead
   }
 
   return (
-    <header className="sticky top-0 z-[100] border-b border-white/10 bg-[var(--color-obsidian)] text-white">
+    <header className="sticky top-0 z-[100] border-b border-white/10 bg-white text-[var(--color-ink)]">
       <div className="mx-auto flex min-h-[78px] max-w-[1440px] items-center justify-between gap-5 px-5 sm:px-9 lg:px-16">
         <a href="#home" aria-label="Eyomer Hotel home" onClick={() => setMenuOpen(false)} className="flex shrink-0 items-center gap-3">
-          <span className="editorial-font flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-gold)]/65 text-2xl text-[var(--color-gold-light)]">E</span>
-          <span className="leading-none">
-            <span className="editorial-font block text-[25px] tracking-[.2em]">EYOMER</span>
-            <span className="mt-2 block text-[9px] font-medium tracking-[.22em] text-[var(--color-gold-light)]/85">HOTEL · ADDIS ABABA</span>
-          </span>
+          <img src="https://eyomerhotel.com/static/mt-demo/59400/59458/mt-content/uploads/2017/02/mt-0867-logo.png" alt="Eyomer Hotel — Serving Excellence" className="h-[58px] w-auto max-w-[190px] object-contain" />
         </a>
 
         <div className="flex items-center gap-3">
-          <button type="button" onClick={onToggleTheme} aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'} title={theme === 'light' ? 'Dark theme' : 'Light theme'} className="flex h-11 w-11 items-center justify-center border border-white/25 text-[var(--color-gold-light)] transition-colors hover:border-[var(--color-gold)] hover:bg-white/5">
+          <button type="button" onClick={onToggleTheme} aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'} title={theme === 'light' ? 'Dark theme' : 'Light theme'} className="flex h-11 w-11 items-center justify-center border border-[var(--color-line)] text-[var(--color-gold-dark)] transition-colors hover:border-[var(--color-gold)] hover:bg-white/5">
             {theme === 'light' ? <Moon size={17} /> : <Sun size={17} />}
           </button>
           <button type="button" onClick={reserve} className="hidden min-h-11 items-center gap-2 border border-[var(--color-gold)] px-5 text-[10px] font-semibold tracking-[.13em] text-[var(--color-gold-light)] transition-colors hover:bg-[var(--color-gold)] hover:text-[var(--color-obsidian)] sm:inline-flex">
             RESERVE ROOM <ArrowUpRight size={14} />
           </button>
-          <button type="button" onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="mobile-navigation" className="flex h-11 w-11 items-center justify-center border border-white/25 text-white transition-colors hover:border-[var(--color-gold)] hover:text-[var(--color-gold-light)]">
+          <button type="button" onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="mobile-navigation" className="flex h-11 w-11 items-center justify-center border border-[var(--color-line)] text-[var(--color-ink)] transition-colors hover:border-[var(--color-gold)] hover:text-[var(--color-gold-dark)]">
             {menuOpen ? <X size={19} /> : <Menu size={19} />}
           </button>
         </div>
@@ -43,7 +39,7 @@ export default function SiteHeader({ onReserve, theme, onToggleTheme }: SiteHead
             <p className="text-[10px] font-medium tracking-[.2em] text-[var(--color-gold-light)]">EYOMER HOTEL</p>
             <p className="editorial-font mt-2 text-3xl text-white">Navigation</p>
           </div>
-          <button type="button" onClick={() => setMenuOpen(false)} aria-label="Close navigation" tabIndex={menuOpen ? 0 : -1} className="flex h-11 w-11 shrink-0 items-center justify-center border border-white/25 text-white transition-colors hover:border-[var(--color-gold)] hover:text-[var(--color-gold-light)]">
+          <button type="button" onClick={() => setMenuOpen(false)} aria-label="Close navigation" tabIndex={menuOpen ? 0 : -1} className="flex h-11 w-11 shrink-0 items-center justify-center border border-white/25 text-[var(--color-ink)] transition-colors hover:border-[var(--color-gold)] hover:text-[var(--color-gold-dark)]">
             <X size={20} />
           </button>
         </div>
