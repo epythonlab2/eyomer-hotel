@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import ReservationForm from './ReservationForm'
 import SiteHeader from './components/SiteHeader'
 import RoomCard from './components/RoomCard'
@@ -28,6 +28,13 @@ const experiences = [
 
 function App() {
   const googleProfile = useGoogleBusinessProfile()
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    try { return localStorage.getItem('eyomer-theme') === 'dark' ? 'dark' : 'light' } catch { return 'light' }
+  })
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    try { localStorage.setItem('eyomer-theme', theme) } catch { /* Theme still works for this visit. */ }
+  }, [theme])
   const [reservationOpen, setReservationOpen] = useState(false)
   const [reservationKey, setReservationKey] = useState(0)
   const [selectedRoom, setSelectedRoom] = useState<string | undefined>()
@@ -51,7 +58,7 @@ function App() {
   return (
     <main className="bg-[var(--color-alabaster)] text-[var(--color-ink)]">
       <GoogleRatingStrip profile={googleProfile} />
-      <SiteHeader onReserve={() => openReservation()} />
+      <SiteHeader theme={theme} onToggleTheme={() => setTheme((current) => current === 'light' ? 'dark' : 'light')} onReserve={() => openReservation()} />
       <section id="home" className="relative flex min-h-[600px] items-end overflow-hidden bg-[var(--color-obsidian)] pb-20 pt-32 text-white sm:min-h-[680px]">
         <img src={photos.hero} alt="A serene hotel pool surrounded by greenery" fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
         <div className="hero-overlay absolute inset-0" />
