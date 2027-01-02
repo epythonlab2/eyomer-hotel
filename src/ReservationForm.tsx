@@ -139,7 +139,7 @@ export default function ReservationForm({ selectedRoom, initialCheckIn, initialC
     setPrepared(true)
   }
 
-  const fieldClass = 'mt-2 w-full rounded-md border border-[var(--color-line)] bg-white px-4 py-3.5 text-sm font-normal text-[var(--color-ink)] outline-none transition placeholder:text-[#8b8379] hover:border-[#b9ad9c] focus:border-[var(--color-gold-dark)] focus:ring-2 focus:ring-[var(--color-gold)]/15'
+  const fieldClass = 'mt-2 w-full rounded-none border-0 border-b border-[var(--color-line)] bg-[var(--color-ivory)]/55 px-3 py-3.5 text-sm font-normal text-[var(--color-ink)] outline-none transition-colors placeholder:text-[#8b8379] hover:border-[var(--color-gold-dark)] focus:border-b-2 focus:border-[var(--color-gold-dark)] focus:ring-0'
   const labelClass = 'block text-[13px] font-medium leading-5 text-[var(--color-ink)]'
   const requiredMark = <span aria-hidden="true" className="ml-1 text-[var(--color-gold-dark)]">*</span>
 
