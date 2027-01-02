@@ -3,46 +3,47 @@
 :root {
   font-family: 'Inter', system-ui, sans-serif;
   color: #29231e;
-  background: #f7f3ec;
+  background: #f8f5f0;
   font-synthesis: none;
   font-size: 16px;
   line-height: 1.6;
   text-rendering: optimizeLegibility;
-  --color-obsidian: #12100e;
-  --color-charcoal: #1b1815;
-  --color-espresso: #26211d;
-  --color-alabaster: #f7f3ec;
-  --color-ivory: #fdfbf7;
-  --color-stone: #e4ddd1;
-  --color-gold: #c5a059;
-  --color-gold-light: #d8b878;
-  --color-gold-dark: #76551f;
-  --color-ink: #29231e;
-  --color-muted: #5c554c;
-  --color-line: #d8cfc1;
-  --color-forest: #9e7d3f;
-  --color-forest-dark: #12100e;
+  /* Royal Business Group identity: royal plum, gold and warm white. */
+  --color-obsidian: #241022;
+  --color-charcoal: #351632;
+  --color-espresso: #43203f;
+  --color-alabaster: #f8f5f0;
+  --color-ivory: #fffdfa;
+  --color-stone: #e8dfE7;
+  --color-gold: #c49a3a;
+  --color-gold-light: #e4c46f;
+  --color-gold-dark: #76531d;
+  --color-ink: #29222a;
+  --color-muted: #655b65;
+  --color-line: #ddd3dc;
+  --color-forest: #4b2148;
+  --color-forest-dark: #241022;
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  color: #f1ece4;
-  background: #171411;
-  --color-obsidian: #0c0b09;
-  --color-charcoal: #15120f;
-  --color-espresso: #211c17;
-  --color-alabaster: #171411;
-  --color-ivory: #211c17;
-  --color-stone: #383128;
-  --color-gold: #d0ad69;
-  --color-gold-light: #e1c58e;
-  --color-gold-dark: #d8b878;
-  --color-ink: #f1ece4;
-  --color-muted: #b8afa2;
-  --color-line: #40382f;
-  --color-forest: #d0ad69;
-  --color-forest-dark: #0c0b09;
+  color: #f7f1f7;
+  background: #1b101b;
+  --color-obsidian: #180d19;
+  --color-charcoal: #241324;
+  --color-espresso: #321a31;
+  --color-alabaster: #1b101b;
+  --color-ivory: #27172a;
+  --color-stone: #49354a;
+  --color-gold: #d4ad4f;
+  --color-gold-light: #ebce7c;
+  --color-gold-dark: #e4c46f;
+  --color-ink: #f7f1f7;
+  --color-muted: #c4b7c5;
+  --color-line: #49364a;
+  --color-forest: #d4ad4f;
+  --color-forest-dark: #180d19;
 }
 
 * { box-sizing: border-box; }
@@ -69,10 +70,10 @@ a { text-underline-offset: .22em; }
 .language-button, .language-active { border: 1px solid rgba(216,184,120,.55); padding: .7rem 1rem; font-size: 12px; }
 .language-button { color: rgba(255,255,255,.65); }
 .language-active { color: #12100e; background: #d8b878; border-color: #d8b878; }
-* { scrollbar-width: thin; scrollbar-color: rgba(158,125,63,.55) transparent; }
+* { scrollbar-width: thin; scrollbar-color: rgba(91,35,87,.55) transparent; }
 *::-webkit-scrollbar { width: 5px; height: 5px; }
 *::-webkit-scrollbar-track { background: transparent; }
-*::-webkit-scrollbar-thumb { border-radius: 999px; background: rgba(158,125,63,.45); }
+*::-webkit-scrollbar-thumb { border-radius: 999px; background: rgba(91,35,87,.45); }
 @media (max-width: 900px) { .section-pad { padding-left: 2rem; padding-right: 2rem; } }
 @media (max-width: 640px) {
   .section-pad { padding: 4.25rem 1.25rem; }
