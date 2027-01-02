@@ -22,6 +22,27 @@
   --color-line: #d8cfc1;
   --color-forest: #9e7d3f;
   --color-forest-dark: #12100e;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  color: #f1ece4;
+  background: #171411;
+  --color-obsidian: #0c0b09;
+  --color-charcoal: #15120f;
+  --color-espresso: #211c17;
+  --color-alabaster: #171411;
+  --color-ivory: #211c17;
+  --color-stone: #383128;
+  --color-gold: #d0ad69;
+  --color-gold-light: #e1c58e;
+  --color-gold-dark: #d8b878;
+  --color-ink: #f1ece4;
+  --color-muted: #b8afa2;
+  --color-line: #40382f;
+  --color-forest: #d0ad69;
+  --color-forest-dark: #0c0b09;
 }
 
 * { box-sizing: border-box; }
@@ -60,3 +81,22 @@ a { text-underline-offset: .22em; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* Theme-aware surfaces for the public site. */
+:root[data-theme="dark"] body { color: var(--color-ink); background: var(--color-alabaster); }
+:root[data-theme="dark"] .filter-button { color: #c6bdae; border-color: #554a3c; }
+:root[data-theme="dark"] .filter-active { color: #171411; background: var(--color-gold-light); border-color: var(--color-gold-light); }
+:root[data-theme="dark"] .booking-label input,
+:root[data-theme="dark"] .booking-label select { color: #f8f4ed; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.2); }
+:root[data-theme="dark"] .booking-label select option { color: #f1ece4; background: #211c17; }
+:root[data-theme="dark"] .hero-overlay { background: linear-gradient(180deg, rgba(8,7,6,.42) 0%, rgba(8,7,6,.24) 35%, rgba(8,7,6,.94) 100%); }
+:root[data-theme="dark"] .gold-button { color: #171411; }
+:root[data-theme="dark"] #rooms,
+:root[data-theme="dark"] #story,
+:root[data-theme="dark"] #experiences { background-color: var(--color-alabaster); color: var(--color-ink); }
+:root[data-theme="dark"] [role="dialog"] input:not([type="checkbox"]),
+:root[data-theme="dark"] [role="dialog"] select,
+:root[data-theme="dark"] [role="dialog"] textarea { color: var(--color-ink); background: #2a241e; }
+:root[data-theme="dark"] [role="dialog"] input::placeholder,
+:root[data-theme="dark"] [role="dialog"] textarea::placeholder { color: #a99e8f; }
