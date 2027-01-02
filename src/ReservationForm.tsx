@@ -145,7 +145,7 @@ export default function ReservationForm({ selectedRoom, initialCheckIn, initialC
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex items-end justify-center bg-[rgba(8,7,6,.76)] p-0 backdrop-blur-sm sm:items-center sm:p-5"
+      className="fixed inset-0 z-[70] flex items-end justify-center bg-[rgba(8,7,6,.82)] p-0 sm:items-center sm:p-5"
       onMouseDown={(event) => { if (event.target === event.currentTarget) onClose() }}
     >
       <section
