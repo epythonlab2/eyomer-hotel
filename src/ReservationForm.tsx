@@ -19,12 +19,15 @@ type ReservationFields = {
 
 type ReservationFormProps = {
   selectedRoom?: string
+  initialCheckIn?: string
+  initialCheckOut?: string
+  initialAdults?: string
   onClose: () => void
 }
 
-const initialFields = (room: string): ReservationFields => ({
-  name: '', email: '', phone: '', room, checkIn: '', checkOut: '',
-  arrivalTime: '', adults: '1', children: '0', airportTransfer: false, message: '',
+const initialFields = (room: string, checkIn = '', checkOut = '', adults = '1'): ReservationFields => ({
+  name: '', email: '', phone: '', room, checkIn, checkOut,
+  arrivalTime: '', adults, children: '0', airportTransfer: false, message: '',
 })
 
 function localDateValue() {
@@ -33,8 +36,8 @@ function localDateValue() {
   return date.toISOString().slice(0, 10)
 }
 
-export default function ReservationForm({ selectedRoom, onClose }: ReservationFormProps) {
-  const [fields, setFields] = useState(() => initialFields(selectedRoom ?? roomOptions[0]))
+export default function ReservationForm({ selectedRoom, initialCheckIn, initialCheckOut, initialAdults, onClose }: ReservationFormProps) {
+  const [fields, setFields] = useState(() => initialFields(selectedRoom ?? roomOptions[0], initialCheckIn, initialCheckOut, initialAdults))
   const [error, setError] = useState('')
   const [prepared, setPrepared] = useState(false)
   const [submitting, setSubmitting] = useState(false)
