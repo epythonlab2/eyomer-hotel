@@ -34,7 +34,7 @@ export default function SiteHeader({ onReserve }: SiteHeaderProps) {
       </div>
 
       <button type="button" aria-label="Close navigation" tabIndex={menuOpen ? 0 : -1} onClick={() => setMenuOpen(false)} className={`fixed inset-x-0 bottom-0 top-[78px] z-40 bg-black/50 transition-opacity duration-200 ${menuOpen ? 'visible opacity-100' : 'invisible pointer-events-none opacity-0'}`} />
-      <nav id="mobile-navigation" aria-label="Main navigation" aria-hidden={!menuOpen} className={`fixed right-0 top-[78px] z-50 flex h-[calc(100dvh-78px)] w-[min(88vw,390px)] flex-col border-l border-white/10 bg-[#17130f] px-7 pb-7 pt-8 sm:px-9 ${menuOpen ? 'translate-x-0' : 'pointer-events-none translate-x-full'} transition-transform duration-300 ease-out`}>
+      <nav id="mobile-navigation" aria-label="Main navigation" aria-hidden={!menuOpen} className={`fixed right-0 top-[78px] z-50 flex h-[calc(100dvh-78px)] w-[min(88vw,390px)] flex-col border-l border-white/10 bg-[#17130f] px-7 pb-7 pt-8 sm:px-9 ${menuOpen ? 'right-0' : 'pointer-events-none -right-[min(88vw,390px)]'} transition-[right] duration-200 ease-out`}>
         <div className="mb-5 border-b border-white/15 pb-5">
           <p className="text-[10px] font-medium tracking-[.2em] text-[var(--color-gold-light)]">EYOMER HOTEL</p>
           <p className="editorial-font mt-2 text-3xl text-white">Navigation</p>
