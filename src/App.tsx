@@ -34,12 +34,11 @@ function App() {
     <main className="bg-[var(--color-alabaster)] text-[var(--color-ink)]">
       <GoogleRatingStrip profile={googleProfile} />
       <SiteHeader onReserve={() => openReservation()} />
-      <section id="home" className="relative flex min-h-[760px] items-end overflow-hidden bg-[var(--color-obsidian)] pb-24 pt-40 text-white sm:min-h-[880px]">
-        <img src={photos.hero} alt="A serene hotel pool surrounded by greenery" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
+      <section id="home" className="relative flex min-h-[600px] items-end overflow-hidden bg-[var(--color-obsidian)] pb-20 pt-32 text-white sm:min-h-[680px]">
+        <img src={photos.hero} alt="A serene hotel pool surrounded by greenery" fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
         <div className="hero-overlay absolute inset-0" />
         <div className="relative mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-20">
           <div className="max-w-3xl">
-            
             <h1 className="editorial-font text-[clamp(3.8rem,8vw,7.8rem)] leading-[.88] tracking-[-.045em]">Timeless serenity<br /><em className="font-normal text-[var(--color-gold-light)]">in the heart of Bole.</em></h1>
             <p className="mt-8 max-w-xl text-sm leading-8 text-white/90 sm:text-base">A refined urban sanctuary shaped by contemporary Ethiopian character, intimate hospitality and the warmth of Addis Ababa.</p>
             <div className="mt-10 flex flex-wrap items-center gap-6">
@@ -47,15 +46,12 @@ function App() {
               <a href="#story" className="inline-flex items-center gap-3 text-xs tracking-wide text-white/95"><span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/40"><ArrowDown size={15} /></span> Discover Eyomer</a>
             </div>
           </div>
-          <div className="mt-20 flex flex-wrap gap-x-9 gap-y-4 border-t border-white/20 pt-6 text-[10px] tracking-[.16em] text-white/85">
-
-                      </div>
         </div>
         <div className="absolute bottom-10 right-8 hidden -rotate-90 text-[9px] tracking-[.3em] text-white/50 xl:block">SCROLL TO EXPLORE</div>
       </section>
 
       <section id="story" className="section-pad grid gap-14 lg:grid-cols-[1fr_1fr] lg:items-center">
-        <div className="relative pb-10 pr-10"><img src={photos.story} alt="Warm and welcoming hotel suite" loading="lazy" className="h-[470px] w-full object-cover sm:h-[560px]" /><div className="absolute -bottom-1 right-0 w-[48%] border-[10px] border-[var(--color-alabaster)]"><img src={photos.dining} alt="Restaurant dining" loading="lazy" className="h-40 w-full object-cover sm:h-52" /></div><span className="editorial-font absolute -left-3 top-7 text-7xl text-[var(--color-gold)]">E.</span></div>
+        <div className="relative pb-10 pr-10"><img src={photos.story} alt="Warm and welcoming hotel suite" loading="lazy" decoding="async" className="h-[470px] w-full object-cover sm:h-[560px]" /><div className="absolute -bottom-1 right-0 w-[48%] border-[10px] border-[var(--color-alabaster)]"><img src={photos.dining} alt="Restaurant dining" loading="lazy" decoding="async" className="h-40 w-full object-cover sm:h-52" /></div></div>
         <div className="max-w-xl"><p className="eyebrow mb-5 text-[var(--color-gold-dark)]">Our story</p><h2 className="editorial-font text-5xl leading-[1.05] sm:text-6xl">Crafted for calm,<br /><em className="font-normal text-[var(--color-gold-dark)]">rooted in Addis warmth.</em></h2><p className="mt-7 text-sm leading-8 text-[var(--color-muted)]">Established in 2019, Eyomer Hotel welcomes business and leisure travellers to Bole, Addis Ababa. Accommodation options include Standard, Deluxe, Semi-Deluxe and Junior Suite rooms, complemented by a rooftop swimming pool on the fifth floor, a stylish lounge and a full-service spa.</p></div>
       </section>
 
@@ -67,13 +63,13 @@ function App() {
       </section>
 
       <section id="dining" className="grid bg-[var(--color-charcoal)] text-white lg:grid-cols-2">
-        <div className="min-h-[420px]"><img src={photos.dining} alt="Dining at Eyomer Hotel" loading="lazy" className="h-full min-h-[420px] w-full object-cover"/></div>
+        <div className="min-h-[420px]"><img src={photos.dining} alt="Dining at Eyomer Hotel" loading="lazy" decoding="async" className="h-full min-h-[420px] w-full object-cover"/></div>
         <div className="flex flex-col justify-center px-7 py-16 sm:px-14 lg:px-20"><p className="eyebrow mb-5 text-[var(--color-gold-light)]">Dining</p><h2 className="editorial-font text-5xl leading-tight sm:text-6xl">Good food.<br /><em className="font-normal text-[var(--color-gold-light)]">Warm hospitality.</em></h2><p className="mt-6 max-w-lg text-sm leading-8 text-white/80">For current menus, dining hours and room-service availability, please contact our hotel team.</p><a href="mailto:reservation@eyomerhotel.com?subject=Dining%20enquiry" className="mt-8 inline-flex items-center gap-3 text-[10px] font-bold tracking-[.16em] text-[var(--color-gold-light)]">DINING ENQUIRIES <ArrowRight size={15}/></a></div>
       </section>
 
       <section id="experiences" className="section-pad bg-[var(--color-alabaster)]">
         <div className="mb-12 max-w-2xl"><p className="eyebrow mb-4 text-[var(--color-gold-dark)]">Life at Eyomer</p><h2 className="editorial-font text-5xl sm:text-6xl">Experiences & <em className="font-normal text-[var(--color-gold-dark)]">gatherings.</em></h2></div>
-        <div className="grid gap-6 md:grid-cols-2">{experiences.map(item=><article key={item.no} className="group"><div className="relative overflow-hidden"><img src={item.image} alt={item.title} loading="lazy" className="h-[320px] w-full object-cover transition duration-700 group-hover:scale-105"/><span className="absolute bottom-4 left-4 bg-[var(--color-obsidian)] px-3 py-2 text-[9px] tracking-[.12em] text-[var(--color-gold-light)]">{item.tag}</span></div><div className="flex gap-5 border-b border-[var(--color-line)] py-6"><span className="text-xs text-[var(--color-gold-dark)]">{item.no}</span><div><h3 className="editorial-font text-2xl">{item.title}</h3><p className="mt-3 text-xs leading-6 text-[var(--color-muted)]">{item.text}</p></div></div></article>)}</div>
+        <div className="grid gap-6 md:grid-cols-2">{experiences.map(item=><article key={item.no} className="group"><div className="relative overflow-hidden"><img src={item.image} alt={item.title} loading="lazy" decoding="async" className="h-[320px] w-full object-cover transition duration-700 group-hover:scale-105"/><span className="absolute bottom-4 left-4 bg-[var(--color-obsidian)] px-3 py-2 text-[9px] tracking-[.12em] text-[var(--color-gold-light)]">{item.tag}</span></div><div className="flex gap-5 border-b border-[var(--color-line)] py-6"><span className="text-xs text-[var(--color-gold-dark)]">{item.no}</span><div><h3 className="editorial-font text-2xl">{item.title}</h3><p className="mt-3 text-xs leading-6 text-[var(--color-muted)]">{item.text}</p></div></div></article>)}</div>
       </section>
 
       <GoogleReviewsSection profile={googleProfile} />

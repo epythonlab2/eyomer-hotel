@@ -33,7 +33,7 @@ _FIELD_MASK = ",".join(
         "websiteUri",
     )
 )
-_CACHE_SECONDS = 900
+_CACHE_SECONDS = 60
 _cache: dict[str, Any] | None = None
 _cache_at = 0.0
 

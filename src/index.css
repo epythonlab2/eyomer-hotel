@@ -2,7 +2,7 @@
 
 :root {
   font-family: 'Inter', system-ui, sans-serif;
-  color: #1b1815;
+  color: #29231e;
   background: #f7f3ec;
   font-synthesis: none;
   font-size: 16px;
@@ -20,27 +20,27 @@
   --color-ink: #29231e;
   --color-muted: #5c554c;
   --color-line: #d8cfc1;
-  /* Compatibility aliases used by the existing reservation and room components. */
   --color-forest: #9e7d3f;
   --color-forest-dark: #12100e;
-  --color-gold: #c5a059;
-  --color-sand: #d8b878;
-  --color-ivory: #fdfbf7;
 }
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 body { margin: 0; min-width: 320px; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
+a { text-underline-offset: .22em; }
+:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 4px; }
 ::selection { color: #12100e; background: #d8b878; }
-.editorial-font { font-family: 'Cormorant Garamond', Georgia, serif; }
-.eyebrow { letter-spacing: .16em; text-transform: uppercase; font-size: .72rem; line-height: 1.5; font-weight: 700; }
-.section-pad { padding: 6.5rem max(7.5vw, calc((100vw - 1360px) / 2)); }
-.hero-overlay { background: linear-gradient(180deg, rgba(18,16,14,.36) 0%, rgba(18,16,14,.18) 35%, rgba(18,16,14,.92) 100%); }
-.gold-button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; background: var(--color-gold); padding: 1rem 1.55rem; color: var(--color-obsidian); font-size: 11px; font-weight: 700; letter-spacing: .1em; transition: background .2s ease; }
-.gold-button:hover { background: var(--color-gold-light); }
+.editorial-font, .display-font { font-family: 'Cormorant Garamond', Georgia, serif; }
+.eyebrow { letter-spacing: .16em; text-transform: uppercase; font-size: .7rem; line-height: 1.5; font-weight: 700; }
+.section-pad { padding: clamp(4.5rem, 7vw, 7rem) max(7.5vw, calc((100vw - 1360px) / 2)); }
+.hero-overlay { background: linear-gradient(180deg, rgba(18,16,14,.34) 0%, rgba(18,16,14,.16) 35%, rgba(18,16,14,.9) 100%); }
+.gold-button { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; background: var(--color-gold); padding: 1rem 1.55rem; color: var(--color-obsidian); font-size: 11px; font-weight: 700; letter-spacing: .1em; transition: background .2s ease, transform .2s ease; }
+.gold-button:hover { background: var(--color-gold-light); transform: translateY(-1px); }
 .booking-label { display: block; color: #f0d49d; font-size: 11px; font-weight: 700; letter-spacing: .13em; }
-.booking-label input, .booking-label select { display: block; width: 100%; margin-top: .6rem; border: 1px solid rgba(255,255,255,.17); background: rgba(255,255,255,.05); padding: .8rem .7rem; color: white; font: inherit; font-size: 12px; letter-spacing: normal; outline: none; }
+.booking-label input, .booking-label select { display: block; width: 100%; margin-top: .6rem; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.07); padding: .85rem .8rem; color: white; font: inherit; font-size: 12px; letter-spacing: normal; outline: none; }
+.booking-label input:focus, .booking-label select:focus { border-color: var(--color-gold-light); box-shadow: 0 0 0 3px rgba(216,184,120,.15); }
 .booking-label select option { color: #1b1815; }
 .filter-button, .filter-active { border: 1px solid #b9ad9c; padding: .7rem 1rem; font-size: 12px; letter-spacing: .06em; transition: all .2s ease; }
 .filter-button { color: #716a61; background: transparent; }
@@ -53,4 +53,10 @@ button { cursor: pointer; }
 *::-webkit-scrollbar-track { background: transparent; }
 *::-webkit-scrollbar-thumb { border-radius: 999px; background: rgba(158,125,63,.45); }
 @media (max-width: 900px) { .section-pad { padding-left: 2rem; padding-right: 2rem; } }
-@media (max-width: 640px) { .section-pad { padding: 4.5rem 1.25rem; } }
+@media (max-width: 640px) {
+  .section-pad { padding: 4.25rem 1.25rem; }
+  .gold-button { min-height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
