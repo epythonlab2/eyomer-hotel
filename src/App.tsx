@@ -27,6 +27,7 @@ const experiences = [
 function App() {
   const googleProfile = useGoogleBusinessProfile()
   const [reservationOpen, setReservationOpen] = useState(false)
+  const [reservationKey, setReservationKey] = useState(0)
   const [selectedRoom, setSelectedRoom] = useState<string | undefined>()
   const [roomCategory, setRoomCategory] = useState('All rooms')
   const [checkIn, setCheckIn] = useState('')
@@ -34,7 +35,11 @@ function App() {
   const [guests, setGuests] = useState('1')
   const today = new Date().toLocaleDateString('en-CA')
   const filteredRooms = useMemo(() => roomCategory === 'All rooms' ? rooms : rooms.filter((room) => room.category === roomCategory), [roomCategory])
-  const openReservation = (roomName?: string) => { setSelectedRoom(roomName); setReservationOpen(true) }
+  const openReservation = (roomName?: string) => {
+    setSelectedRoom(roomName)
+    setReservationKey((key) => key + 1)
+    setReservationOpen(true)
+  }
   const searchStay = () => {
     if (!checkIn || !checkOut || checkOut <= checkIn) return
     setSelectedRoom(undefined)
@@ -104,7 +109,7 @@ function App() {
 
       <GoogleReviewsSection profile={googleProfile} />
 
-      {reservationOpen&&<ReservationForm selectedRoom={selectedRoom} initialCheckIn={checkIn} initialCheckOut={checkOut} initialAdults={guests} onClose={()=>setReservationOpen(false)}/> }
+      {reservationOpen&&<ReservationForm key={reservationKey} selectedRoom={selectedRoom} initialCheckIn={checkIn} initialCheckOut={checkOut} initialAdults={guests} onClose={()=>setReservationOpen(false)}/> }
       <footer id="contact" className="bg-[var(--color-obsidian)] px-6 py-14 text-white md:px-12 lg:px-20"><div className="mx-auto grid max-w-[1440px] gap-12 border-b border-white/10 pb-12 md:grid-cols-[1.2fr_.8fr_1fr]"><div><a href="#home" className="editorial-font text-4xl tracking-[.18em]">EYOMER</a><p className="mt-2 text-[10px] font-semibold tracking-[.22em] text-[var(--color-gold-light)]">BOLE · ADDIS ABABA</p><p className="mt-6 max-w-xs text-xs leading-7 text-white/75">Contemporary boutique hospitality in Bole, Addis Ababa. Reservations are confirmed directly by our team, with no online payment.</p></div><div><p className="eyebrow mb-6 text-[var(--color-gold-light)]">Explore</p><div className="grid gap-3 text-xs text-white/80"><a href="#story">Our story</a><a href="#rooms">Rooms & suites</a><a href="#dining">Dining</a><a href="#experiences">Experiences</a></div></div><div><p className="eyebrow mb-6 text-[var(--color-gold-light)]">Reservations & location</p><p className="text-xs leading-7 text-white/80">{googleProfile.address}<br/><a href={`tel:${googleProfile.phone.replaceAll(' ', '')}`} className="hover:text-[var(--color-gold-light)]">{googleProfile.phone}</a><br/><a href="mailto:reservation@eyomerhotel.com" className="hover:text-[var(--color-gold-light)]">reservation@eyomerhotel.com</a></p><a href={googleProfile.maps_url} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 text-[11px] font-semibold tracking-[.1em] text-[var(--color-gold-light)]">FIND THE HOTEL <ArrowUpRight size={13}/></a></div></div><div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-3 pt-6 text-[9px] tracking-[.1em] text-white/65 sm:flex-row"><span>© {new Date().getFullYear()} EYOMER HOTEL. ALL RIGHTS RESERVED.</span></div></footer>
     </main>
   )
