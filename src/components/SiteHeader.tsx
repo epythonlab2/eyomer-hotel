@@ -13,7 +13,7 @@ export default function SiteHeader({ onReserve }: SiteHeaderProps) {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#17130f] text-white">
+    <header className="sticky top-0 z-[100] border-b border-white/10 bg-[#17130f] text-white">
       <div className="mx-auto flex min-h-[78px] max-w-[1440px] items-center justify-between gap-5 px-5 sm:px-9 lg:px-16">
         <a href="#home" aria-label="Eyomer Hotel home" onClick={() => setMenuOpen(false)} className="flex shrink-0 items-center gap-3">
           <span className="editorial-font flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-gold)]/65 text-2xl text-[var(--color-gold-light)]">E</span>
@@ -33,8 +33,8 @@ export default function SiteHeader({ onReserve }: SiteHeaderProps) {
         </div>
       </div>
 
-      <button type="button" aria-label="Close navigation" tabIndex={menuOpen ? 0 : -1} onClick={() => setMenuOpen(false)} className={`fixed inset-0 z-40 bg-black/50 transition-opacity duration-200 ${menuOpen ? 'visible opacity-100' : 'invisible pointer-events-none opacity-0'}`} />
-      <nav id="mobile-navigation" aria-label="Main navigation" aria-hidden={!menuOpen} className={`fixed right-0 top-0 z-[60] flex h-screen h-[100dvh] w-[min(88vw,430px)] flex-col border-l border-white/10 bg-[#17130f] px-7 pb-7 pt-7 sm:px-9 ${menuOpen ? 'translate-x-0' : 'pointer-events-none translate-x-full'} transition-transform duration-200 ease-out`}>
+      <button type="button" aria-label="Close navigation" tabIndex={menuOpen ? 0 : -1} onClick={() => setMenuOpen(false)} className={`fixed inset-0 z-[101] bg-black/50 transition-opacity duration-200 ${menuOpen ? 'visible opacity-100' : 'invisible pointer-events-none opacity-0'}`} />
+      <nav id="mobile-navigation" aria-label="Main navigation" aria-hidden={!menuOpen} className={`fixed right-0 top-0 z-[102] flex h-screen h-[100dvh] w-[min(88vw,430px)] flex-col border-l border-white/10 bg-[#17130f] px-7 pb-7 pt-7 sm:px-9 ${menuOpen ? 'translate-x-0' : 'pointer-events-none translate-x-full'} transition-transform duration-200 ease-out`}>
         <div className="mb-5 flex items-start justify-between border-b border-white/15 pb-5">
           <div>
             <p className="text-[10px] font-medium tracking-[.2em] text-[var(--color-gold-light)]">EYOMER HOTEL</p>
