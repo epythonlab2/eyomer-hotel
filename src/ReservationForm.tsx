@@ -160,7 +160,7 @@ export default function ReservationForm({ selectedRoom, initialCheckIn, initialC
         <div className="relative flex shrink-0 items-start justify-between gap-6 bg-[var(--color-obsidian)] px-6 py-7 text-[#f7f3ec] sm:px-10 sm:py-9">
           <div className="max-w-2xl">
             <p className="eyebrow text-[var(--color-gold-light)]">EYOMER HOTEL · ROOM ENQUIRY</p>
-            <h2 id="reservation-title" className="editorial-font mt-2 text-[2.65rem] leading-[.98] sm:text-6xl">Make room for a good stay.</h2>
+            <h2 id="reservation-title" className="editorial-font mt-2 text-[2.65rem] leading-[.98] sm:text-6xl">Request a room.</h2>
             <p id="reservation-description" className="mt-3 max-w-xl text-[13px] leading-6 text-white/65 sm:text-sm">
               Share your dates and details. Our reservations team will confirm availability and the current room rate with you.
             </p>
